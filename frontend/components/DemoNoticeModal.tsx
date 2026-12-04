@@ -99,19 +99,24 @@ export default function DemoNoticeModal({
           <p className={s.message}>
             当前仅展示前端交互，后端算力服务尚未开启，部分功能可能不可用。
           </p>
-          <p className={s.message}>
-            完整版部署请见 GitHub。预览效果不代表最终品质。
-          </p>
+          <p className={s.message}>完整版部署请见 GitHub。</p>
+          <p className={s.messageWarn}>预览效果不代表最终品质！</p>
 
           <div className={s.actions}>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={s.btnGithub}
-            >
-              查看 GitHub 完整版
-            </a>
+            <div className={s.starGroup}>
+              <span className={s.starNudge}>
+                <span>🥹感谢点亮🌟</span>
+                <span className={s.starArrow} aria-hidden="true">→</span>
+              </span>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={s.btnGithub}
+              >
+                查看 GitHub 完整版
+              </a>
+            </div>
             <button type="button" onClick={close} className={s.btnPrimary}>
               我知道了
             </button>
