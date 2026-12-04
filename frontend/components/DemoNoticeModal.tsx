@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { DEMO_MODE } from "@/lib/demo";
 import s from "./DemoNoticeModal.module.css";
 
-const SESSION_KEY = "offerbuddy_demo_notice_seen_v1";
 const GITHUB_URL = "https://github.com/nickhuuu/OfferBuddy";
 
 export default function DemoNoticeModal({
@@ -19,13 +18,7 @@ export default function DemoNoticeModal({
 
   useEffect(() => {
     if (!DEMO_MODE) return;
-    try {
-      if (!sessionStorage.getItem(SESSION_KEY)) {
-        setOpen(true);
-      }
-    } catch {
-      setOpen(true);
-    }
+    setOpen(true);
   }, []);
 
   const visible = DEMO_MODE && (open || forceOpen);
@@ -33,11 +26,6 @@ export default function DemoNoticeModal({
   function close() {
     setOpen(false);
     onForceClose?.();
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* ignore */
-    }
   }
 
   useEffect(() => {
