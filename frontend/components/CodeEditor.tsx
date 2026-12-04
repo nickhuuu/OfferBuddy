@@ -297,7 +297,8 @@ export default function CodeEditor({ sessionId, version, problem, onSubmitted }:
       : currentMeta.filename;
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!runOut && !done) return;
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [runOut, done]);
 
   // 题目数据更新（例如刷新出会话带上 templates_by_mode）时，补齐未编辑过的缓存
