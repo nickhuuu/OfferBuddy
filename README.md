@@ -30,7 +30,7 @@
   <img src="https://img.shields.io/badge/Multi--Agent%20%2B%20GraphRAG%20%2B%20MCP-4F46E5" alt="Multi-Agent + GraphRAG + MCP">
 </p>
 
-> **🌐 在线前端交互预览（无需部署与 API Key）**：点击直达 **[https://nickhuuu.github.io/OfferBuddy/](https://nickhuuu.github.io/OfferBuddy/)**（纯前端静态演示站，内置完整模拟数据，可直接体验工作台、定制开练、项目深挖、在线手撕算法、实战复盘与五维能力报告）。
+> **🌐 在线功能预览**：点击访问 **[https://nickhuuu.github.io/OfferBuddy/](https://nickhuuu.github.io/OfferBuddy/)**（当前仅展示前端交互，后端算力服务未开启；完整版部署请见下方「快速开始」）。
 
 <br />
 

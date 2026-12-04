@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { API_BASE, api, errorDetail, getToken } from "@/lib/api";
+import { DEMO_MODE, withBase } from "@/lib/demo";
 import { btnCls } from "@/components/ui";
 
 type SampleInfo = {
@@ -54,6 +55,10 @@ export default function DefaultResumeModal({
         const data = await api<SampleInfo>("/api/resume/sample", { signal: controller.signal });
         if (controller.signal.aborted) return;
         setInfo(data);
+        if (DEMO_MODE) {
+          setPreviewUrl(data.preview_url || withBase("/promo/sample-resume.png"));
+          return;
+        }
         const token = getToken();
         const response = await fetch(`${API_BASE}${data.preview_url}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {}, signal: controller.signal,

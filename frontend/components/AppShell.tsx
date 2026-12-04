@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import OnboardingModal from "@/components/OnboardingModal";
+import DemoNoticeModal from "@/components/DemoNoticeModal";
 import { FeedbackProvider, useFeedback } from "@/components/FeedbackProvider";
 import { ToastProvider } from "@/components/Toast";
 import { IconChart, IconChat, IconHistory, IconMic, IconReport, IconSliders, IconTarget, IconUpload, IconWaveform, Logo } from "@/components/ui";
@@ -78,7 +79,51 @@ function SidebarFeedbackButton() {
   );
 }
 
-function AppShellInner({ children }: { children: ReactNode }) {
+function DemoBanner({ onOpenNotice }: { onOpenNotice: () => void }) {
+  return (
+    <div className="border-b border-amber-300/90 bg-amber-50/95 px-4 py-2 text-xs text-amber-950">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onOpenNotice}
+            title="查看预览模式说明"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-amber-400/90 bg-amber-300/80 px-1.5 py-0.5 text-[11px] font-bold text-zinc-900 transition hover:bg-amber-300"
+          >
+            <span aria-hidden="true">⚠</span>
+            预览模式
+          </button>
+          <span className="font-medium text-amber-950">
+            预览模式：后端未开启，部分功能不可用 ·
+          </span>
+          <a
+            href="https://github.com/nickhuuu/OfferBuddy"
+            target="_blank"
+            rel="noreferrer"
+            className="font-bold text-blue-700 underline underline-offset-2 hover:text-blue-800"
+          >
+            查看完整版
+          </a>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 font-semibold text-slate-700">
+          <Link href="/dashboard" className="hover:text-blue-700">工作台</Link>
+          <Link href="/interview/1" className="hover:text-blue-700">项目深挖</Link>
+          <Link href="/interview/3" className="hover:text-blue-700">手撕算法</Link>
+          <Link href="/minutes" className="hover:text-blue-700">实战复盘</Link>
+          <Link href="/report/2" className="hover:text-blue-700">能力报告</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AppShellInner({
+  children,
+  onOpenNotice,
+}: {
+  children: ReactNode;
+  onOpenNotice: () => void;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const { openContact } = useFeedback();
@@ -208,24 +253,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
         </nav>
 
         <main id="main-content" className={s.main}>
-          {DEMO_MODE ? (
-            <div className="border-b border-blue-200/80 bg-blue-50/90 px-4 py-2 text-xs text-blue-900">
-              <div className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-2">
-                <span>
-                  <strong>在线前端演示模式</strong>（基于内置模拟数据，无需后端与 API Key）
-                </span>
-                <div className="flex flex-wrap items-center gap-3 font-semibold text-blue-700">
-                  <Link href="/interview/1" className="hover:underline">体验项目深挖</Link>
-                  <Link href="/interview/3" className="hover:underline">体验手撕算法</Link>
-                  <Link href="/minutes" className="hover:underline">体验实战复盘</Link>
-                  <Link href="/report/2" className="hover:underline">查看能力报告</Link>
-                  <a href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer" className="hover:underline">
-                    GitHub →
-                  </a>
-                </div>
-              </div>
-            </div>
-          ) : null}
+          {DEMO_MODE ? <DemoBanner onOpenNotice={onOpenNotice} /> : null}
           {children}
         </main>
         {!DEMO_MODE ? <OnboardingModal /> : null}
@@ -235,6 +263,8 @@ function AppShellInner({ children }: { children: ReactNode }) {
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [demoNoticeForce, setDemoNoticeForce] = useState(false);
+
   useEffect(() => {
     // Remove credentials saved by older versions even for already signed-in users.
     loadRememberedLogin();
@@ -249,7 +279,16 @@ export default function AppShell({ children }: { children: ReactNode }) {
   if (bare || fullscreen) {
     return (
       <ToastProvider>
-        <div className="flex h-full min-h-0 flex-1 flex-col">{children}</div>
+        <div className="flex h-full min-h-0 flex-1 flex-col">
+          {DEMO_MODE ? <DemoBanner onOpenNotice={() => setDemoNoticeForce(true)} /> : null}
+          {children}
+        </div>
+        {DEMO_MODE ? (
+          <DemoNoticeModal
+            forceOpen={demoNoticeForce}
+            onForceClose={() => setDemoNoticeForce(false)}
+          />
+        ) : null}
       </ToastProvider>
     );
   }
@@ -257,7 +296,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <ToastProvider>
       <FeedbackProvider>
-        <AppShellInner>{children}</AppShellInner>
+        <AppShellInner onOpenNotice={() => setDemoNoticeForce(true)}>{children}</AppShellInner>
+        {DEMO_MODE ? (
+          <DemoNoticeModal
+            forceOpen={demoNoticeForce}
+            onForceClose={() => setDemoNoticeForce(false)}
+          />
+        ) : null}
       </FeedbackProvider>
     </ToastProvider>
   );

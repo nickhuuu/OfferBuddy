@@ -2,6 +2,21 @@ export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 export const DEMO_TOKEN = "demo.eyJzdWIiOiIxIn0.demo";
 
+export const DEMO_RESUME_TEXT = `林远航 · Java 后端开发工程师（示例简历）
+
+【求职意向】Java 后端开发 / 分布式系统研发
+【专业技能】Java / Spring Boot / MyBatis / MySQL / Redis / Kafka / 分布式锁 / Docker / Linux
+
+【核心项目经历】
+1. 高并发秒杀与优惠券核心链路（黑马点评高并发改造）
+   - 使用 Redis Lua 脚本实现原子库存预扣与一人一单防超卖，将核心接口峰值 QPS 提升至 1.2w+。
+   - 引入 Kafka 异步削峰落单，配合本地消息表与定时对账补偿任务解决缓存与数据库最终一致性问题。
+   - 针对热点商户与秒杀商品设计多级缓存 + 逻辑过期策略，避免缓存击穿与雪崩。
+
+2. 企业级智能客服 RAG 知识平台
+   - 基于文档切分、向量检索与关键词重排构建企业知识库问答流水线，提升长尾问题命中率。
+   - 接入流式 SSE 输出与多轮会话上下文压缩，降低平均首字响应延迟至 800ms 以内。`;
+
 /** 为根路径静态资源或原生跳转补齐 GitHub Pages basePath（本地开发时 BASE_PATH 为空，原样返回） */
 export function withBase(path: string): string {
   if (!BASE_PATH || !path.startsWith("/") || path.startsWith(`${BASE_PATH}/`)) return path;
@@ -271,7 +286,7 @@ const DEMO_MINUTES_RECORDINGS = [
     target_role: "Java 后端开发",
     interview_round: "技术一面",
     source: "mcp_import",
-    has_audio: true,
+    has_audio: false,
     audio_mime: "audio/mp3",
     audio_size_bytes: 18432000,
     duration_seconds: 2680,
@@ -340,7 +355,7 @@ const DEMO_MINUTES_RECORDINGS = [
     target_role: "Java 后端开发",
     interview_round: "技术二面",
     source: "browser_record",
-    has_audio: true,
+    has_audio: false,
     audio_mime: "audio/webm",
     audio_size_bytes: 12450000,
     duration_seconds: 3120,
@@ -386,7 +401,7 @@ export async function demoApi<T>(path: string, options: RequestInit = {}): Promi
       intended_role: "Java 后端开发",
       skills: ["Java", "Spring Boot", "Redis", "MySQL", "Kafka"],
       projects: ["高并发秒杀与优惠券核心链路", "企业级智能客服 RAG 知识平台"],
-      preview_url: withBase("/promo/interview-new.webp"),
+      preview_url: withBase("/promo/sample-resume.png"),
     } as T;
   }
   if (cleanPath === "/api/resume/sample/use") return DEMO_RESUMES[0] as T;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { API_BASE, getToken } from "@/lib/api";
+import { DEMO_MODE, DEMO_RESUME_TEXT, withBase } from "@/lib/demo";
 
 async function readError(res: Response): Promise<string> {
   try {
@@ -79,6 +80,13 @@ export default function ResumePreviewModal({
 
   useEffect(() => {
     if (!open || resumeId == null || !hasFile || mode !== "image") return;
+    if (DEMO_MODE) {
+      setPages(1);
+      setPageUrl(withBase("/promo/sample-resume.png"));
+      setError("");
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     (async () => {
       setLoading(true);
@@ -105,6 +113,12 @@ export default function ResumePreviewModal({
 
   useEffect(() => {
     if (!open || resumeId == null || !hasFile || mode !== "image" || pages < 1) return;
+    if (DEMO_MODE) {
+      setPageUrl(withBase("/promo/sample-resume.png"));
+      setError("");
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     (async () => {
       setLoading(true);
@@ -136,6 +150,12 @@ export default function ResumePreviewModal({
 
   useEffect(() => {
     if (!open || resumeId == null || mode !== "text") return;
+    if (DEMO_MODE) {
+      setText(DEMO_RESUME_TEXT);
+      setError("");
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     (async () => {
       setLoading(true);
