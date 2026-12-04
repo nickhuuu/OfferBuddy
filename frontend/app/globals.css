@@ -1,0 +1,314 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --background: #f2f4fb;
+  --foreground: #0f172a;
+  --offer-primary: #4c63dc;
+  --offer-primary-hover: #4056c9;
+  --offer-canvas: #0b0d15;
+  --offer-panel: #131724;
+  --offer-raised: #1b2235;
+  --offer-line: #2b344b;
+  --offer-text: #f1f3fa;
+  --offer-muted: #acb7cc;
+  --offer-accent: #a4b6ff;
+  --offer-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --offer-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--offer-sans);
+  --font-mono: var(--offer-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #e4e4e7;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--offer-sans);
+}
+
+.font-brand {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
+    "Times New Roman", serif;
+  font-feature-settings: "kern" 1;
+}
+
+::selection {
+  background: rgb(104 130 250 / 0.36);
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
+
+/* 打字机流式光标 */
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+/* 流式输出指示：三点跳动，避免与文本输入光标混淆 */
+.streaming-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.streaming-typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(2 132 199);
+  animation: streaming-dot 1.2s ease-in-out infinite;
+}
+.streaming-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.streaming-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes streaming-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Markdown 题面（八股/算法） */
+.markdown-body :where(p, ul, ol, pre, table, blockquote) {
+  margin: 0.35em 0;
+}
+.markdown-body :where(ul, ol) {
+  padding-left: 1.25rem;
+}
+.markdown-body :where(h1, h2, h3, h4) {
+  margin: 0.5em 0 0.25em;
+  font-weight: 600;
+}
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgb(228 228 231);
+  padding: 0.25rem 0.5rem;
+}
+
+/* 面试官思考中的三个点 */
+@keyframes dot-bounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.55);
+    opacity: 0.35;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+  display: inline-block;
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* 背景光斑缓慢漂浮（落地页/登录页装饰） */
+@keyframes blob-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(24px, -18px) scale(1.06);
+  }
+  66% {
+    transform: translate(-16px, 14px) scale(0.96);
+  }
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: blob-float 14s ease-in-out infinite;
+}
+
+/* ---------- 力扣题面 HTML（算法题左侧面板） ---------- */
+
+.problem-html p {
+  margin: 0.65rem 0;
+}
+.problem-html pre {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #f4f4f5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+.problem-html code {
+  display: inline;
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  background: #f4f4f5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  /* 不要 nowrap：窄侧栏会把整个 code 挤到下一行，造成「乱换行」 */
+  white-space: normal;
+  word-break: break-word;
+}
+.problem-html pre code {
+  padding: 0;
+  background: transparent;
+  white-space: inherit;
+}
+.problem-html ul,
+.problem-html ol {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.35rem;
+}
+.problem-html ul {
+  list-style: disc;
+}
+.problem-html ol {
+  list-style: decimal;
+}
+.problem-html li {
+  margin: 0.25rem 0;
+}
+.problem-html strong,
+.problem-html b {
+  font-weight: 600;
+}
+.problem-html sup {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+
+@media (prefers-color-scheme: dark) {
+  .problem-html pre,
+  .problem-html code {
+    background: #27272a;
+  }
+  .problem-html pre code {
+    background: transparent;
+  }
+}
+
+/* ---------- 滚动条 ---------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(161 161 170 / 0.4);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(161 161 170 / 0.6);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 打印（报告导出 PDF） ---------- */
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .blob {
+    display: none;
+  }
+}
+
+.app-canvas {
+  background: linear-gradient(145deg, #eef1fb, #f7f8fc 70%);
+}
+
+.auth-page {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 26%, #1a244a, var(--offer-canvas) 66%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-canvas {
+    background: var(--offer-canvas);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none;
+  }
+}

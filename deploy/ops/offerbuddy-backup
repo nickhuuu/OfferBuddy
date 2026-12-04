@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+exec 9>/run/lock/offerbuddy-backup.lock
+flock -n 9 || exit 0
+backup_dir=/var/backups/offerbuddy
+mkdir -p "$backup_dir"
+chmod 700 "$backup_dir"
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+db_file="$backup_dir/offerbuddy-db-$stamp.dump"
+docker exec offerbuddy-postgres-1 sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$db_file.tmp"
+docker exec -i offerbuddy-postgres-1 pg_restore --list < "$db_file.tmp" > /dev/null
+mv "$db_file.tmp" "$db_file"
+data_dir=$(docker volume inspect offerbuddy_backend_data --format '{{.Mountpoint}}')
+tar -C "$data_dir" -czf "$backup_dir/offerbuddy-files-$stamp.tar.gz.tmp" .
+mv "$backup_dir/offerbuddy-files-$stamp.tar.gz.tmp" "$backup_dir/offerbuddy-files-$stamp.tar.gz"
+tar -C /home/ubuntu/offerbuddy -czf "$backup_dir/offerbuddy-config-$stamp.tar.gz" \
+  .env docker-compose.yml docker-compose.override.yml deploy/nginx.conf deploy/nginx.https.conf deploy/ops
+find "$backup_dir" -maxdepth 1 -type f -name 'offerbuddy-*' -mtime +14 -delete
+touch "$backup_dir/last-success"
+printf 'backup completed: %s\n' "$stamp"

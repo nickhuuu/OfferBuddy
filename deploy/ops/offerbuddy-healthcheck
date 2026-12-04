@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+domain="${OFFERBUDDY_DOMAIN:-offerbuddy.example.com}"
+curl --fail --silent --show-error --max-time 15 "https://${domain}/api/health" >/dev/null
+curl --fail --silent --show-error --max-time 15 "https://${domain}/" >/dev/null
+docker exec offerbuddy-postgres-1 sh -c 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null
+test "$(docker exec offerbuddy-redis-1 redis-cli ping)" = PONG
+openssl x509 -checkend 1209600 -noout \
+  -in "/etc/letsencrypt/live/${domain}/fullchain.pem" >/dev/null
+if ! find /var/backups/offerbuddy/last-success -mmin -1560 -print | grep -q .; then
+  echo 'No successful backup in the last 26 hours' >&2
+  exit 1
+fi
+used=$(df --output=pcent / | tail -1 | tr -dc '0-9')
+if [ "$used" -ge 85 ]; then echo "disk usage high: $used%" >&2; exit 1; fi

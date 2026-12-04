@@ -1,0 +1,11 @@
+[Unit]
+Description=OfferBuddy PostgreSQL, uploads and configuration backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/offerbuddy-backup
+TimeoutStartSec=600
+Nice=10
+IOSchedulingClass=idle

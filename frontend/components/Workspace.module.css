@@ -1,0 +1,44 @@
+.shell { display: flex; flex: 1; min-width: 0; min-height: 100dvh; }
+.main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.sidebar, .mobileHeader, .mobileNavigation { background: var(--offer-panel); color: var(--offer-text); }
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 0 0 224px;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 23px 13px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--offer-line);
+}
+.sidebarBrand { padding-inline: 10px; }
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--offer-muted);
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+.navItem:hover { background: var(--offer-raised); color: var(--offer-text); }
+.navItem[aria-current="page"] { border-color: var(--offer-line); background: var(--offer-raised); color: var(--offer-text); }
+.navItem[aria-current="page"] > svg, .mobileItem[aria-current="page"] { color: var(--offer-accent); }
+.account { display: flex; flex-direction: column; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--offer-line); }
+.avatar { display: grid; flex: 0 0 30px; height: 30px; place-items: center; border-radius: 9px; background: var(--offer-raised); color: var(--offer-accent); font-size: 13px; font-weight: 600; }
+.accountAction { padding: 6px 10px; border-radius: 6px; color: var(--offer-muted); font-size: 13px; text-align: left; cursor: pointer; }
+.accountAction:hover { background: var(--offer-raised); color: var(--offer-text); }
+.mobileHeader, .mobileNavigation { display: none; }
+@media (max-width: 767px) {
+  .shell { flex-direction: column; }
+  .main { order: 2; }
+  .sidebar { display: none; }
+  .mobileHeader { display: flex; align-items: center; justify-content: space-between; min-height: 55px; padding: 8px 14px; border-bottom: 1px solid var(--offer-line); }
+  .mobileNavigation { position: sticky; bottom: 0; z-index: 30; order: 3; display: flex; flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--offer-line); }
+  .mobileItem { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 3px; padding: 8px 1px; color: var(--offer-muted); font-size: 11px; }
+}
