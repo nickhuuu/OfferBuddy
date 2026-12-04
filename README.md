@@ -12,7 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://nickhuuu.github.io/OfferBuddy/"><strong>🌐 在线前端体验 Demo</strong></a> ·
+  <a href="https://nickhuuu.github.io/OfferBuddy/"><strong>🌐 在线前端体验 Demo</strong></a>
+  <br>
   <a href="#产品业务与核心功能">产品功能</a> ·
   <a href="#最新产品界面全景">产品预览</a> ·
   <a href="#快速开始">快速开始</a> ·
