@@ -102,21 +102,19 @@ export default function DemoNoticeModal({
           <p className={s.message}>完整版部署请见 GitHub。</p>
           <p className={s.messageWarn}>预览效果不代表最终品质！</p>
 
+          <p className={s.starHint}>
+            如果认可我们的项目，欢迎前往 GitHub 主页点亮 Star ⭐
+          </p>
+
           <div className={s.actions}>
-            <div className={s.starGroup}>
-              <span className={s.starNudge}>
-                <span>🥹感谢点亮🌟</span>
-                <span className={s.starArrow} aria-hidden="true">→</span>
-              </span>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noreferrer"
-                className={s.btnGithub}
-              >
-                查看 GitHub 完整版
-              </a>
-            </div>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={s.btnGithub}
+            >
+              查看 GitHub 完整版
+            </a>
             <button type="button" onClick={close} className={s.btnPrimary}>
               我知道了
             </button>

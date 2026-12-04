@@ -12,7 +12,7 @@
 
 .modal {
   position: relative;
-  width: min(516px, 100%);
+  width: min(464px, 100%);
   overflow: hidden;
   border: 2px solid #18181b;
   border-radius: 18px;
@@ -171,50 +171,35 @@
   color: #dc2626;
 }
 
+.starHint {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: #475569;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.starGroup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.starNudge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #b45309;
-  white-space: nowrap;
-}
-
-.starArrow {
-  display: inline-block;
-  font-weight: 800;
-  color: #d97706;
-  animation: nudgeRight 1.2s ease-in-out infinite;
-}
-
-@keyframes nudgeRight {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(3px); }
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .btnPrimary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 132px;
   min-height: 40px;
-  padding: 8px 20px;
+  padding: 8px 22px;
   border: 1.5px solid #18181b;
   border-radius: 10px;
   background: #facc15;
@@ -235,8 +220,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-width: 164px;
   min-height: 40px;
-  padding: 8px 16px;
+  padding: 8px 18px;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
   background: #ffffff;
