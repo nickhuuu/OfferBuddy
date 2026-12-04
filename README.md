@@ -2,7 +2,9 @@
   <img src="assets/readme/banner.jpg" width="100%" alt="OfferBuddy · 你的 AI 面试教练：面试准备 → 模拟面试 → 复盘提升">
 </p>
 
-<h1 align="center">OfferBuddy</h1>
+<h1 align="center">
+  <img src="frontend/public/offerbuddy.svg" width="38" height="38" align="absmiddle" alt="OfferBuddy Logo" />&nbsp;&nbsp;OfferBuddy
+</h1>
 
 <p align="center">
   <strong>用自己的简历练技术面，打通「定制开练 → 仿真追问 → 手撕判题 → 实战录音复盘」全闭环。</strong>
