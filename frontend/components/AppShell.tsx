@@ -79,10 +79,20 @@ function SidebarFeedbackButton() {
   );
 }
 
+const DEMO_QUICK_LINKS = [
+  { href: "/dashboard", label: "工作台" },
+  { href: "/interview/1", label: "项目深挖" },
+  { href: "/interview/3", label: "手撕算法" },
+  { href: "/minutes", label: "实战复盘" },
+  { href: "/report/2", label: "能力报告" },
+];
+
 function DemoBanner({ onOpenNotice }: { onOpenNotice: () => void }) {
+  const pathname = usePathname();
+
   return (
     <div className="border-b border-amber-300/90 bg-amber-50/95 px-4 py-2 text-xs text-amber-950">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
@@ -105,12 +115,26 @@ function DemoBanner({ onOpenNotice }: { onOpenNotice: () => void }) {
             查看完整版
           </a>
         </div>
-        <div className="flex flex-wrap items-center gap-3 font-semibold text-slate-700">
-          <Link href="/dashboard" className="hover:text-blue-700">工作台</Link>
-          <Link href="/interview/1" className="hover:text-blue-700">项目深挖</Link>
-          <Link href="/interview/3" className="hover:text-blue-700">手撕算法</Link>
-          <Link href="/minutes" className="hover:text-blue-700">实战复盘</Link>
-          <Link href="/report/2" className="hover:text-blue-700">能力报告</Link>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-0.5 text-[11.5px] font-semibold text-amber-900">
+            点击按钮快速体验：
+          </span>
+          {DEMO_QUICK_LINKS.map((item) => {
+            const active = pathname === item.href || pathname === `${item.href}/`;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`inline-flex items-center rounded-md border px-2.5 py-1 text-[11.5px] font-semibold shadow-xs transition ${
+                  active
+                    ? "border-blue-700 bg-blue-600 text-white"
+                    : "border-blue-300 bg-white text-blue-700 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>
