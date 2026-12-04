@@ -1,3 +1,5 @@
+import { DEMO_MODE, DEMO_TOKEN, demoApi } from "@/lib/demo";
+
 export const API_BASE = (() => {
   const configured = process.env.NEXT_PUBLIC_API_BASE;
   if (typeof window !== "undefined") {
@@ -13,6 +15,7 @@ export const API_BASE = (() => {
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
+  if (DEMO_MODE) return localStorage.getItem("token") || DEMO_TOKEN;
   return localStorage.getItem("token");
 }
 
@@ -67,6 +70,9 @@ export function newSubmissionId(): string {
 }
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (DEMO_MODE) {
+    return demoApi<T>(path, options);
+  }
   const isForm = options.body instanceof FormData;
   const headers: Record<string, string> = {
     ...(options.headers as Record<string, string>),

@@ -66,6 +66,7 @@ class InterviewEngine(
         practice_focus: str = "",
         skip_coding: bool = False,
         review_mode: bool = False,
+        adaptive_rounds: bool = False,
         avoid_topics: list[str] | None = None,
         asked_norms: set[str] | None = None,
     ):
@@ -81,6 +82,7 @@ class InterviewEngine(
             resume_raw=resume_raw,
             profile=profile,
             total_rounds=total_rounds,
+            adaptive_rounds=bool(adaptive_rounds),
             target_role=target_role.strip(),
             target_company=target_company.strip(),
             job_description=job_description.strip()[:4000],
@@ -129,6 +131,22 @@ class InterviewEngine(
                 chains=int(timings.get("project_chains_n") or 0),
                 recall_boost_n=len(boost_terms),
             )
+
+            # 1.5) 智能自适应题量与项目深挖上限
+            if state.adaptive_rounds:
+                rec_rounds, max_f_proj, reason = self._compute_adaptive_rounds(
+                    state, mode, interview_type
+                )
+                state.total_rounds = rec_rounds
+                state.max_followups_project = max_f_proj
+                state.adaptive_reason = reason
+                logger.info(
+                    "interview_adaptive_rounds session=%s rounds=%d max_f_proj=%d reason=%s",
+                    session_id,
+                    rec_rounds,
+                    max_f_proj,
+                    reason,
+                )
 
             # 2) Router 定项目/八股比例
             t_router = time.perf_counter()

@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-import { Card, IconSliders, btnCls } from "@/components/ui";
+import { Card, IconPlug, IconSliders, btnCls } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
 
 type Model = {
@@ -40,7 +41,7 @@ type LlmSetting = {
 };
 
 const INPUT_CLS =
-  "h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition-all focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:focus:border-sky-500";
+  "h-11 w-full rounded-xl border border-slate-200/90 bg-white/95 px-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20";
 
 function formatPrice(m: Model) {
   if (m.input_price_per_m === 0 && m.output_price_per_m === 0) {
@@ -82,6 +83,12 @@ function SettingsBody() {
   const [me, setMe] = useState<Me | null>(null);
   const [feishuBusy, setFeishuBusy] = useState(false);
   const [feishuOn, setFeishuOn] = useState(false);
+  const [mcpUrl, setMcpUrl] = useState("https://minutes.qwennote.cn/mcp");
+  const [mcpToken, setMcpToken] = useState("");
+  const [mcpConnected, setMcpConnected] = useState(false);
+  const [mcpHasToken, setMcpHasToken] = useState(false);
+  const [mcpToolCount, setMcpToolCount] = useState(0);
+  const [mcpBusy, setMcpBusy] = useState(false);
 
   useEffect(() => {
     api<Me>("/api/auth/me")
@@ -93,6 +100,14 @@ function SettingsBody() {
     api<{ enabled: boolean }>("/api/auth/feishu/config")
       .then((d) => setFeishuOn(Boolean(d.enabled)))
       .catch(() => setFeishuOn(false));
+    api<{ mcp_url: string; connected: boolean; has_token: boolean; tools?: unknown[] }>("/api/minutes/config")
+      .then((m) => {
+        setMcpUrl(m.mcp_url || "https://minutes.qwennote.cn/mcp");
+        setMcpConnected(Boolean(m.connected));
+        setMcpHasToken(Boolean(m.has_token));
+        setMcpToolCount(Array.isArray(m.tools) ? m.tools.length : 0);
+      })
+      .catch(() => {});
     if (params.get("feishu") === "1") {
       setOk("绑定成功");
     }
@@ -169,6 +184,53 @@ function SettingsBody() {
       setError(e instanceof Error ? e.message : "解绑失败");
     }
     setFeishuBusy(false);
+  }
+
+  async function saveMcp() {
+    setError("");
+    setOk("");
+    setMcpBusy(true);
+    try {
+      const res = await api<{ mcp_url: string; connected: boolean; has_token: boolean; tools?: unknown[] }>(
+        "/api/minutes/config",
+        {
+          method: "PUT",
+          body: JSON.stringify({
+            mcp_url: mcpUrl.trim() || "https://minutes.qwennote.cn/mcp",
+            auth_mode: mcpToken.trim() ? "bearer" : "oauth",
+            bearer_token: mcpToken.trim(),
+          }),
+        }
+      );
+      setMcpUrl(res.mcp_url);
+      setMcpConnected(Boolean(res.connected));
+      setMcpHasToken(Boolean(res.has_token));
+      setMcpToolCount(Array.isArray(res.tools) ? res.tools.length : 0);
+      setMcpToken("");
+      setOk("钉钉闪记 MCP 配置已保存");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "保存 MCP 配置失败");
+    } finally {
+      setMcpBusy(false);
+    }
+  }
+
+  async function startMcpOAuth() {
+    setError("");
+    setMcpBusy(true);
+    try {
+      const res = await api<{ authorize_url: string }>("/api/minutes/mcp/oauth/start", {
+        method: "POST",
+        body: JSON.stringify({
+          mcp_url: mcpUrl.trim() || "https://minutes.qwennote.cn/mcp",
+          frontend_origin: window.location.origin,
+        }),
+      });
+      window.location.href = res.authorize_url;
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "无法发起钉钉闪记 OAuth 授权");
+      setMcpBusy(false);
+    }
   }
 
   return (
@@ -394,6 +456,66 @@ function SettingsBody() {
           </div>
         </Card>
       )}
+
+      <Card id="mcp" className="flex flex-col gap-4 p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <IconPlug className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-sm font-semibold text-slate-900">
+                钉钉闪记 / QwenNote MCP 配置
+              </div>
+              <p className="mt-0.5 text-xs text-slate-500">
+                {mcpConnected
+                  ? `已授权连接（发现 ${mcpToolCount} 个可用工具）`
+                  : mcpHasToken
+                    ? "已保存令牌，可前往实战复盘页测试连接"
+                    : "连接 https://minutes.qwennote.cn/mcp，将实战面试录音与闪记转写接入 AI 复盘"}
+              </p>
+            </div>
+          </div>
+          <Link href="/minutes" className={btnCls("ghost", "sm")}>
+            前往实战复盘 →
+          </Link>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">MCP 服务地址</label>
+            <input
+              type="url"
+              value={mcpUrl}
+              onChange={(e) => setMcpUrl(e.target.value)}
+              placeholder="https://minutes.qwennote.cn/mcp"
+              className={INPUT_CLS}
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
+              Bearer Token（可选，推荐使用 OAuth 一键授权）
+            </label>
+            <input
+              type="password"
+              value={mcpToken}
+              onChange={(e) => setMcpToken(e.target.value)}
+              placeholder={mcpHasToken ? "已保存（填入新 Token 可覆盖）" : "留空则使用 OAuth 2.0 授权"}
+              className={INPUT_CLS}
+              autoComplete="off"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap justify-end gap-2">
+          <button type="button" disabled={mcpBusy} onClick={() => void saveMcp()} className={btnCls("secondary")}>
+            {mcpBusy ? "保存中…" : "保存 MCP 配置"}
+          </button>
+          <button type="button" disabled={mcpBusy} onClick={() => void startMcpOAuth()} className={btnCls("primary")}>
+            {mcpBusy ? "跳转中…" : "一键 OAuth 授权钉钉闪记"}
+          </button>
+        </div>
+      </Card>
     </div>
   );
 }

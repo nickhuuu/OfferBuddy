@@ -24,6 +24,7 @@ from app.api import (
     interview,
     interview_ws,
     meta,
+    minutes,
     observability,
     resume,
     settings as settings_api,
@@ -142,6 +143,7 @@ app.include_router(code.router)
 app.include_router(voice.router)
 app.include_router(settings_api.router)
 app.include_router(meta.router)
+app.include_router(minutes.router)
 app.include_router(admin.router)
 app.include_router(observability.router)
 app.include_router(feishu.router)

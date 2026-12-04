@@ -10,6 +10,7 @@ from app.models.interview import (
     ScoreReport,
 )
 from app.models.llm_usage import LLMUsage, UserLlmSetting
+from app.models.minutes import InterviewRecording, UserMinutesSetting
 from app.models.resume import Resume, ResumeBulletNote
 from app.models.tag_mismatch import TagMismatchReview
 from app.models.user import User
@@ -20,6 +21,7 @@ __all__ = [
     "DailyQuestion",
     "InterviewSession",
     "InterviewOperation",
+    "InterviewRecording",
     "LLMUsage",
     "Question",
     "QuotaGrant",
@@ -31,4 +33,5 @@ __all__ = [
     "User",
     "UserFeedback",
     "UserLlmSetting",
+    "UserMinutesSetting",
 ]

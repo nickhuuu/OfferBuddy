@@ -5,7 +5,8 @@ class CreateSessionRequest(BaseModel):
     resume_id: int
     interview_mode: str = Field(pattern="^(full|specialized)$")  # 全流程混合 | 专项专场
     interview_type: str = Field(pattern="^(full|ba_gu|project|hr)$")
-    question_count: int = Field(default=8, ge=4, le=20)  # 总轮次上限
+    question_count: int = Field(default=8, ge=4, le=20)  # 总轮次上限（手动模式生效）
+    adaptive_rounds: bool = True  # 智能自适应题量：按简历项目数与技术复杂度动态定题与深挖
     # 目标岗位 / 企业：开练时写入，引擎规划与提问会消费
     target_role: str = Field(default="", max_length=128)
     target_company: str = Field(default="", max_length=128)

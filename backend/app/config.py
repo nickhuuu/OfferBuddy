@@ -75,6 +75,9 @@ class Settings(BaseSettings):
     # 生产默认在网页 backend 内用官方长连接收私聊；改开放平台 Webhook 后可关
     feishu_ws_enabled: bool = True
 
+    # 钉钉闪记 / QwenNote MCP 默认地址
+    minutes_mcp_url: str = "https://minutes.qwennote.cn/mcp"
+
     # 飞书运维告警（冷却秒数、流量 RPM 阈值；0=关闭流量告警）
     alert_cooldown_seconds: int = 600
     alert_rpm_threshold: int = 180

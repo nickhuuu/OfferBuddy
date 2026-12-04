@@ -1,19 +1,24 @@
 @import "tailwindcss" source("../");
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f2f4fb;
+  --background: #f5f8ff;
   --foreground: #0f172a;
-  --offer-primary: #4c63dc;
-  --offer-primary-hover: #4056c9;
-  --offer-canvas: #0b0d15;
-  --offer-panel: #131724;
-  --offer-raised: #1b2235;
-  --offer-line: #2b344b;
-  --offer-text: #f1f3fa;
-  --offer-muted: #acb7cc;
-  --offer-accent: #a4b6ff;
-  --offer-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --offer-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --offer-primary: #2563eb;
+  --offer-primary-hover: #1d4ed8;
+  --offer-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #0ea5e9 100%);
+  --offer-canvas: #f5f8ff;
+  --offer-panel: rgba(255, 255, 255, 0.88);
+  --offer-panel-solid: #ffffff;
+  --offer-raised: #eef4ff;
+  --offer-line: #dce6f7;
+  --offer-text: #0f172a;
+  --offer-muted: #556580;
+  --offer-accent: #2563eb;
+  --offer-cyan: #0ea5e9;
+  --offer-glow: rgba(37, 99, 235, 0.22);
+  --offer-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --offer-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 }
 
 @theme inline {
@@ -23,17 +28,16 @@
   --font-mono: var(--offer-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b;
-    --foreground: #e4e4e7;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--offer-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
 }
 
 .font-brand {
@@ -43,10 +47,11 @@ body {
 }
 
 ::selection {
-  background: rgb(104 130 250 / 0.36);
+  background: rgb(59 130 246 / 0.22);
+  color: #0f172a;
 }
 
-/* ---------- 动画 ---------- */
+/* ---------- 动画与光效 ---------- */
 
 @keyframes fade-up {
   from {
@@ -59,7 +64,7 @@ body {
   }
 }
 .animate-fade-up {
-  animation: fade-up 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+  animation: fade-up 0.42s cubic-bezier(0.21, 1.02, 0.73, 1) both;
 }
 
 @keyframes fade-in {
@@ -74,7 +79,16 @@ body {
   animation: fade-in 0.3s ease-out both;
 }
 
-/* 打字机流式光标 */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -16px, 0) scale(1.07);
+  }
+}
+
 @keyframes cursor-blink {
   0%,
   100% {
@@ -84,7 +98,8 @@ body {
     opacity: 0;
   }
 }
-/* 流式输出指示：三点跳动，避免与文本输入光标混淆 */
+
+/* 流式输出指示 */
 .streaming-typing {
   display: inline-flex;
   align-items: center;
@@ -96,7 +111,7 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 999px;
-  background: rgb(2 132 199);
+  background: rgb(14 165 233);
   animation: streaming-dot 1.2s ease-in-out infinite;
 }
 .streaming-typing span:nth-child(2) {
@@ -136,7 +151,7 @@ body {
 }
 .markdown-body th,
 .markdown-body td {
-  border: 1px solid rgb(228 228 231);
+  border: 1px solid rgb(220 230 247);
   padding: 0.25rem 0.5rem;
 }
 
@@ -168,7 +183,6 @@ body {
   animation-delay: 0.3s;
 }
 
-/* 背景光斑缓慢漂浮（落地页/登录页装饰） */
 @keyframes blob-float {
   0%,
   100% {
@@ -197,28 +211,30 @@ body {
 .problem-html pre {
   margin: 0.75rem 0;
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  background: #f4f4f5;
+  border-radius: 0.65rem;
+  background: #f1f5fb;
+  border: 1px solid #e2ebf8;
   white-space: pre-wrap;
   word-break: break-word;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--offer-mono);
   font-size: 0.8125rem;
   line-height: 1.55;
 }
 .problem-html code {
   display: inline;
-  padding: 0.05rem 0.3rem;
-  border-radius: 0.25rem;
-  background: #f4f4f5;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 0.08rem 0.35rem;
+  border-radius: 0.3rem;
+  background: #eff4fc;
+  color: #1e40af;
+  font-family: var(--offer-mono);
   font-size: 0.85em;
-  /* 不要 nowrap：窄侧栏会把整个 code 挤到下一行，造成「乱换行」 */
   white-space: normal;
   word-break: break-word;
 }
 .problem-html pre code {
   padding: 0;
   background: transparent;
+  color: inherit;
   white-space: inherit;
 }
 .problem-html ul,
@@ -244,28 +260,18 @@ body {
   vertical-align: super;
 }
 
-@media (prefers-color-scheme: dark) {
-  .problem-html pre,
-  .problem-html code {
-    background: #27272a;
-  }
-  .problem-html pre code {
-    background: transparent;
-  }
-}
-
 /* ---------- 滚动条 ---------- */
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(161 161 170 / 0.4);
-  border-radius: 8px;
+  background: rgb(148 163 184 / 0.38);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(161 161 170 / 0.6);
+  background: rgb(100 116 139 / 0.55);
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -291,19 +297,22 @@ body {
   }
 }
 
+/* ---------- 明亮科技感全站画布 ---------- */
+
 .app-canvas {
-  background: linear-gradient(145deg, #eef1fb, #f7f8fc 70%);
+  background:
+    radial-gradient(62rem 36rem at 14% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(52rem 34rem at 92% 4%, rgba(99, 102, 241, 0.13), transparent 58%),
+    radial-gradient(48rem 32rem at 64% 100%, rgba(14, 165, 233, 0.10), transparent 60%),
+    linear-gradient(160deg, #f8fbff 0%, #f2f7ff 52%, #f8faff 100%);
 }
 
 .auth-page {
   min-height: 100svh;
-  background: radial-gradient(ellipse at 50% 26%, #1a244a, var(--offer-canvas) 66%);
-}
-
-@media (prefers-color-scheme: dark) {
-  .app-canvas {
-    background: var(--offer-canvas);
-  }
+  background:
+    radial-gradient(48rem 32rem at 20% 15%, rgba(56, 189, 248, 0.22), transparent 60%),
+    radial-gradient(46rem 32rem at 82% 20%, rgba(99, 102, 241, 0.18), transparent 58%),
+    linear-gradient(160deg, #f9fbff 0%, #eef4ff 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

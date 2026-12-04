@@ -7,6 +7,7 @@ import { IconSliders } from "@/components/ui";
 export type DedupScope = "none" | "last5" | "last10" | "all";
 
 export type CustomSettings = {
+  adaptive: boolean;
   count: number;
   practiceFocus: string;
   skipCoding: boolean;
@@ -15,15 +16,15 @@ export type CustomSettings = {
 };
 
 const DEDUP_OPTIONS: { value: DedupScope; label: string; desc: string }[] = [
-  { value: "all", label: "永久去重（全部历史）", desc: "默认：与全部历史场次问法去重，换句重复也拦" },
-  { value: "last10", label: "近 10 场不重复问法", desc: "同知识点可再考，避开近 10 场已问过的问法" },
-  { value: "last5", label: "近 5 场不重复问法", desc: "同知识点可再考，避开近 5 场已问过的问法" },
+  { value: "all", label: "永久去重（全部历史）", desc: "默认：避开全部历史场次已问过的问法" },
+  { value: "last10", label: "近 10 场不重复问法", desc: "同知识点可再考，避开近 10 场问法" },
+  { value: "last5", label: "近 5 场不重复问法", desc: "同知识点可再考，避开近 5 场问法" },
   { value: "none", label: "允许重复", desc: "不限制与历史问法撞车" },
 ];
 
-export function countActiveCustom(s: CustomSettings, mode: string): number {
+/** 统计「进阶设置」弹窗中偏离默认值的项目数量（题量自适应已在主页面内联控制） */
+export function countActiveCustom(s: CustomSettings, mode: "full" | "specialized" | null): number {
   let n = 0;
-  if (s.count !== 8) n += 1;
   if (s.practiceFocus.trim()) n += 1;
   if (s.skipCoding && mode === "full") n += 1;
   if (s.dedupScope !== "all") n += 1;
@@ -40,20 +41,27 @@ export default function CustomSettingsModal({
 }: {
   open: boolean;
   value: CustomSettings;
-  mode: "full" | "specialized";
+  mode: "full" | "specialized" | null;
   onChange: (next: CustomSettings) => void;
   onClose: () => void;
 }) {
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open, onClose]);
 
   if (!open) return null;
+
+  const isFullMode = mode === "full";
 
   function patch(partial: Partial<CustomSettings>) {
     onChange({ ...value, ...partial });
@@ -61,95 +69,84 @@ export default function CustomSettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[min(88vh,720px)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-2xl shadow-sky-900/15"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="custom-settings-title"
+        className="animate-fade-up relative flex max-h-[min(86vh,680px)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-6 py-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-sky-700">
+            <div className="flex items-center gap-2 text-blue-600">
               <IconSliders className="h-4 w-4 shrink-0" />
-              <span className="text-xs font-medium tracking-[0.14em]">CUSTOM</span>
+              <h2 id="custom-settings-title" className="text-base font-bold tracking-tight text-slate-900">
+                进阶设置
+              </h2>
             </div>
-            <h2 className="mt-1 text-lg font-semibold tracking-tight text-slate-900">自定义设置</h2>
-            <p className="mt-0.5 text-xs text-slate-400">进阶选项，默认即可开练；改完点完成即可。</p>
+            <p className="mt-1 text-xs text-slate-500">
+              配置本场练习焦点、环节开关与历史去重策略，修改即时生效。
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-2 py-1 text-sm text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            aria-label="关闭进阶设置"
+            className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
           >
             关闭
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5">
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
           <section>
-            <div className="mb-2 flex items-center justify-between">
-              <label className="text-sm font-medium text-slate-800">总轮次上限</label>
-              <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-sm font-semibold text-sky-600">
-                {value.count} 轮
-              </span>
-            </div>
-            <input
-              type="range"
-              min={4}
-              max={20}
-              value={value.count}
-              onChange={(e) => patch({ count: Number(e.target.value) })}
-              className="w-full accent-sky-600"
-            />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-400">
-              <span>4 · 快速</span>
-              <span>含追问，主问题约 60-70%</span>
-              <span>20 · 深度</span>
-            </div>
-          </section>
-
-          <section>
-            <label className="mb-2 block text-sm font-medium text-slate-800">
-              本场练习焦点 <span className="font-normal text-slate-400">（可选，仅本场）</span>
+            <label htmlFor="practice-focus-input" className="mb-1.5 block text-sm font-semibold text-slate-800">
+              本场练习焦点 <span className="font-normal text-slate-400">（选填，仅本场生效）</span>
             </label>
             <textarea
+              id="practice-focus-input"
               value={value.practiceFocus}
               onChange={(e) => patch({ practiceFocus: e.target.value.slice(0, 500) })}
               rows={3}
-              placeholder="例如：缓存一致性、高并发读链路；与岗位 JD 一样只用于题库加权召回"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20"
+              placeholder="例如：缓存一致性、高并发读链路、MySQL 事务隔离；用于对题库召回加权"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
             />
-            <p className="mt-1.5 text-[11px] leading-4 text-slate-400">
-              不会整段写入规划 Prompt；开练页粘贴 JD 时与此合并加权。
-            </p>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>如已粘贴岗位 JD，将与 JD 关键词合并加权。</span>
+              <span className="tabular-nums">{value.practiceFocus.length} / 500</span>
+            </div>
           </section>
 
           <section>
-            <label className="mb-2 block text-sm font-medium text-slate-800">环节与模式</label>
-            <div className="space-y-2">
+            <div className="mb-2 text-sm font-semibold text-slate-800">环节与复盘</div>
+            <div className="space-y-2.5">
               <label
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition ${
-                  mode !== "full"
-                    ? "cursor-not-allowed border-slate-100 bg-slate-50 opacity-50"
+                className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 transition ${
+                  !isFullMode
+                    ? "cursor-not-allowed border-slate-100 bg-slate-50 opacity-55"
                     : value.skipCoding
-                      ? "border-sky-400 bg-sky-50/60"
-                      : "border-slate-200 hover:border-slate-300"
+                      ? "cursor-pointer border-blue-500 bg-blue-50/55"
+                      : "cursor-pointer border-slate-200 hover:border-blue-300"
                 }`}
               >
                 <input
                   type="checkbox"
-                  className="mt-0.5 accent-sky-600"
-                  checked={value.skipCoding}
-                  disabled={mode !== "full"}
+                  className="mt-0.5 accent-blue-600"
+                  checked={isFullMode && value.skipCoding}
+                  disabled={!isFullMode}
                   onChange={(e) => patch({ skipCoding: e.target.checked })}
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-slate-900">去掉算法环节</span>
+                  <span className="block text-sm font-medium text-slate-900">去掉手撕算法环节</span>
                   <span className="mt-0.5 block text-xs leading-5 text-slate-500">
-                    {mode === "full"
-                      ? "全流程中不插入编码题，只保留项目 / 八股 / HR"
-                      : "仅全流程混合面可用"}
+                    {isFullMode
+                      ? "全流程中不插入编码题，只保留项目、八股与 HR"
+                      : mode === "specialized"
+                        ? "专项专场不含算法题，此项仅全流程混合面可用"
+                        : "请先选择「全流程混合面」后可开启"}
                   </span>
                 </span>
               </label>
@@ -157,20 +154,20 @@ export default function CustomSettingsModal({
               <label
                 className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition ${
                   value.reviewMode
-                    ? "border-sky-400 bg-sky-50/60"
-                    : "border-slate-200 hover:border-slate-300"
+                    ? "border-blue-500 bg-blue-50/55"
+                    : "border-slate-200 hover:border-blue-300"
                 }`}
               >
                 <input
                   type="checkbox"
-                  className="mt-0.5 accent-sky-600"
+                  className="mt-0.5 accent-blue-600"
                   checked={value.reviewMode}
                   onChange={(e) => patch({ reviewMode: e.target.checked })}
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-slate-900">复习模式</span>
+                  <span className="block text-sm font-medium text-slate-900">错题复习模式</span>
                   <span className="mt-0.5 block text-xs leading-5 text-slate-500">
-                    根据成长档案短板优先复盘薄弱主题（有历史报告时生效）
+                    根据成长档案短板优先复盘薄弱主题（需有历史评估报告）
                   </span>
                 </span>
               </label>
@@ -178,7 +175,7 @@ export default function CustomSettingsModal({
           </section>
 
           <section>
-            <label className="mb-2 block text-sm font-medium text-slate-800">题目去重</label>
+            <div className="mb-2 text-sm font-semibold text-slate-800">历史题目去重</div>
             <div className="grid gap-2">
               {DEDUP_OPTIONS.map((opt) => {
                 const selected = value.dedupScope === opt.value;
@@ -186,11 +183,12 @@ export default function CustomSettingsModal({
                   <button
                     key={opt.value}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => patch({ dedupScope: opt.value })}
-                    className={`rounded-xl border px-3.5 py-3 text-left transition ${
+                    className={`cursor-pointer rounded-xl border px-3.5 py-2.5 text-left transition ${
                       selected
-                        ? "border-sky-400 bg-sky-50/60 ring-2 ring-sky-500/15"
-                        : "border-slate-200 hover:border-slate-300"
+                        ? "border-blue-500 bg-blue-50/60 ring-1 ring-blue-500/20"
+                        : "border-slate-200 bg-white hover:border-blue-300"
                     }`}
                   >
                     <div className="text-sm font-medium text-slate-900">{opt.label}</div>
@@ -202,26 +200,25 @@ export default function CustomSettingsModal({
           </section>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3.5">
+        <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-3.5">
           <button
             type="button"
             onClick={() =>
-              onChange({
-                count: 8,
+              patch({
                 practiceFocus: "",
                 skipCoding: false,
                 dedupScope: "all",
                 reviewMode: false,
               })
             }
-            className="rounded-xl px-3 py-2 text-sm text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:text-blue-700"
           >
             恢复默认
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-sky-600 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-500"
+            className="cursor-pointer rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700"
           >
             完成
           </button>

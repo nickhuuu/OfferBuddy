@@ -8,16 +8,18 @@ import { useEffect, useState } from "react";
 import OnboardingModal from "@/components/OnboardingModal";
 import { FeedbackProvider, useFeedback } from "@/components/FeedbackProvider";
 import { ToastProvider } from "@/components/Toast";
-import { IconChart, IconChat, IconHistory, IconMic, IconReport, IconSliders, IconTarget, IconUpload, Logo } from "@/components/ui";
+import { IconChart, IconChat, IconHistory, IconMic, IconReport, IconSliders, IconTarget, IconUpload, IconWaveform, Logo } from "@/components/ui";
 import { ApiError, api, clearToken, getToken } from "@/lib/api";
+import { DEMO_MODE } from "@/lib/demo";
 import { loadRememberedLogin } from "@/lib/auth-storage";
 import s from "./Workspace.module.css";
 
-type NavItem = { href: string; label: string; icon: ReactNode };
+type NavItem = { href: string; label: string; icon: ReactNode; badge?: string };
 
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "工作台", icon: <IconTarget className="h-4.5 w-4.5" /> },
   { href: "/interview/new", label: "开始面试", icon: <IconMic className="h-4.5 w-4.5" /> },
+  { href: "/minutes", label: "实战复盘", icon: <IconWaveform className="h-4.5 w-4.5" />, badge: "闪记" },
   { href: "/resume/upload", label: "简历管理", icon: <IconUpload className="h-4.5 w-4.5" /> },
   { href: "/history", label: "面试记录", icon: <IconHistory className="h-4.5 w-4.5" /> },
   { href: "/growth", label: "成长档案", icon: <IconChart className="h-4.5 w-4.5" /> },
@@ -156,18 +158,19 @@ function AppShellInner({ children }: { children: ReactNode }) {
                   className={s.navItem}
                 >
                   {item.icon}
-                  {item.label}
+                  <span className="flex-1 truncate">{item.label}</span>
+                  {item.badge ? <span className={s.navBadge}>{item.badge}</span> : null}
                 </Link>
               );
             })}
             <SidebarFeedbackButton />
           </nav>
           <div className={s.account}>
-            <div className="flex items-center gap-2.5 px-3 py-2">
+            <div className="flex items-center gap-2.5 rounded-xl border border-blue-100/80 bg-blue-50/45 px-2.5 py-2">
               <div className={s.avatar}>
                 {(username ?? "?")[0]?.toUpperCase()}
               </div>
-              <span className="min-w-0 truncate text-sm">{username ?? "…"}</span>
+              <span className="min-w-0 truncate text-sm font-semibold text-slate-800">{username ?? "…"}</span>
             </div>
             {isAdmin ? (
               <Link
@@ -204,8 +207,28 @@ function AppShellInner({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <main id="main-content" className={s.main}>{children}</main>
-        <OnboardingModal />
+        <main id="main-content" className={s.main}>
+          {DEMO_MODE ? (
+            <div className="border-b border-blue-200/80 bg-blue-50/90 px-4 py-2 text-xs text-blue-900">
+              <div className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong>在线前端演示模式</strong>（基于内置模拟数据，无需后端与 API Key）
+                </span>
+                <div className="flex flex-wrap items-center gap-3 font-semibold text-blue-700">
+                  <Link href="/interview/1" className="hover:underline">体验项目深挖</Link>
+                  <Link href="/interview/3" className="hover:underline">体验手撕算法</Link>
+                  <Link href="/minutes" className="hover:underline">体验实战复盘</Link>
+                  <Link href="/report/2" className="hover:underline">查看能力报告</Link>
+                  <a href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer" className="hover:underline">
+                    GitHub →
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : null}
+          {children}
+        </main>
+        {!DEMO_MODE ? <OnboardingModal /> : null}
       </div>
   );
 }

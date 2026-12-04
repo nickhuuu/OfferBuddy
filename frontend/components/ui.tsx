@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { withBase } from "@/lib/demo";
 
 /* ================= 按钮 ================= */
 
@@ -11,21 +12,21 @@ export function btnCls(
   extra = ""
 ): string {
   const base =
-    "inline-flex items-center justify-center gap-1.5 rounded-xl font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50";
+    "inline-flex items-center justify-center gap-1.5 rounded-xl font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 cursor-pointer";
   const sizes = {
     sm: "px-3 py-1.5 text-xs",
-    md: "px-4 py-2 text-sm",
+    md: "px-4 py-2.5 text-sm",
     lg: "px-6 py-3 text-sm",
   };
   const variants: Record<BtnVariant, string> = {
     primary:
-      "bg-[var(--offer-primary)] text-white shadow-sm hover:bg-[var(--offer-primary-hover)] active:bg-[var(--offer-primary-hover)]",
+      "bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 text-white shadow-[0_6px_20px_-6px_rgba(37,99,235,0.55)] hover:shadow-[0_10px_28px_-6px_rgba(37,99,235,0.68)] hover:-translate-y-[1px] active:translate-y-0",
     secondary:
-      "border border-zinc-200 bg-white text-zinc-700 shadow-sm hover:border-sky-200 hover:bg-sky-50/50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-800",
+      "border border-slate-200/90 bg-white/90 text-slate-700 shadow-xs backdrop-blur-sm hover:border-blue-300 hover:bg-blue-50/60 hover:text-blue-700",
     ghost:
-      "text-zinc-600 hover:bg-sky-50 hover:text-sky-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50",
+      "border border-slate-200/80 bg-slate-100/75 text-slate-700 hover:border-blue-300 hover:bg-blue-50/90 hover:text-blue-700",
     danger:
-      "bg-red-600 text-white shadow-sm shadow-red-600/25 hover:bg-red-500",
+      "bg-gradient-to-r from-rose-600 to-red-500 text-white shadow-sm shadow-rose-500/25 hover:brightness-105",
   };
   return `${base} ${sizes[size]} ${variants[variant]} ${extra}`;
 }
@@ -66,7 +67,7 @@ export function Card({
   return (
     <div
       id={id}
-      className={`rounded-2xl border border-zinc-200/80 bg-white shadow-sm shadow-zinc-900/[0.03] dark:border-[var(--offer-line)] dark:bg-[var(--offer-panel)] ${className}`}
+      className={`rounded-2xl border border-blue-100/90 bg-white/88 shadow-[0_8px_32px_-16px_rgba(37,99,235,0.14)] backdrop-blur-md transition-all duration-200 ${className}`}
       style={style}
     >
       {children}
@@ -122,7 +123,7 @@ export function Logo({
     <span className="inline-flex shrink-0 items-center gap-2.5">
       {/* The same SVG is served directly as the favicon. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/offerbuddy.svg" width={box} height={box} alt={withText ? "" : "OfferBuddy"} />
+      <img src={withBase("/offerbuddy.svg")} width={box} height={box} alt={withText ? "" : "OfferBuddy"} />
       {withText && (
         <span className={`${title} font-semibold leading-none tracking-tight`}>OfferBuddy</span>
       )}
@@ -136,7 +137,7 @@ export function BackLink({ href, label = "返回" }: { href: string; label?: str
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white/90 px-3 py-1.5 text-sm font-medium text-slate-600 shadow-xs transition-all hover:border-blue-300 hover:bg-blue-50/80 hover:text-blue-700"
     >
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
@@ -344,6 +345,22 @@ export function IconNotebook({ className = "h-4 w-4" }: IconProps) {
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8">
       <path d="M7 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" strokeLinejoin="round" />
       <path d="M9 7h7M9 11h7M9 15h4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconWaveform({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.9">
+      <path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconPlug({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M12 22v-5M9 8V2M15 8V2M6 8h12v4a6 6 0 0 1-12 0V8Z" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

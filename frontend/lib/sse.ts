@@ -1,4 +1,5 @@
 import { API_BASE, ApiError, errorDetail, getToken } from "@/lib/api";
+import { DEMO_MODE, demoStreamPost } from "@/lib/demo";
 
 export type StreamHandlers = {
   onToken?: (text: string) => void;
@@ -13,6 +14,9 @@ export async function streamPost(
   handlers: StreamHandlers,
   signal?: AbortSignal
 ): Promise<void> {
+  if (DEMO_MODE) {
+    return demoStreamPost(path, body, handlers);
+  }
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
     headers: {

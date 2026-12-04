@@ -34,6 +34,9 @@ class InterviewState:
     per_question: dict = field(default_factory=dict)  # qid -> PerQuestion dict
     rounds_used: int = 0
     total_rounds: int = 8
+    adaptive_rounds: bool = False
+    adaptive_reason: str = ""
+    max_followups_project: int = 2
     intro_text: str = ""
     target_role: str = ""  # 目标岗位（JD 方向）
     target_company: str = ""  # 目标企业
@@ -69,6 +72,9 @@ class InterviewState:
             per_question=d.get("per_question", {}),
             rounds_used=d.get("rounds_used", 0),
             total_rounds=d.get("total_rounds", 8),
+            adaptive_rounds=bool(d.get("adaptive_rounds", False)),
+            adaptive_reason=str(d.get("adaptive_reason") or ""),
+            max_followups_project=int(d.get("max_followups_project") or 2),
             intro_text=d.get("intro_text", ""),
             target_role=d.get("target_role", ""),
             target_company=d.get("target_company", ""),

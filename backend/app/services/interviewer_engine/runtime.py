@@ -190,10 +190,15 @@ class RuntimeMixin:
                 fq = ""
                 needs_follow = False
                 followup_feedback["needs_follow_up"] = False
+        max_followups = (
+            max(MAX_FOLLOW_UPS_PER_QUESTION, int(getattr(state, "max_followups_project", MAX_FOLLOW_UPS_PER_QUESTION)))
+            if q.get("type") == "project"
+            else MAX_FOLLOW_UPS_PER_QUESTION
+        )
         if (
             needs_follow
             and fq
-            and pq["followups_so_far"] < MAX_FOLLOW_UPS_PER_QUESTION
+            and pq["followups_so_far"] < max_followups
             and state.rounds_used < state.total_rounds
         ):
             pq["followups_so_far"] += 1

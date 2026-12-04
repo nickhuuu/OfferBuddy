@@ -149,7 +149,7 @@ const AnswerComposer = forwardRef<AnswerComposerHandle, Props>(function AnswerCo
                 <button
                   type="button"
                   onClick={cancelVoice}
-                  className="text-xs text-zinc-500 hover:text-red-500"
+                  className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-600 transition hover:bg-rose-100"
                 >
                   取消语音
                 </button>

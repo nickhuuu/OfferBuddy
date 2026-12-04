@@ -10,7 +10,7 @@ import { loadRememberedLogin, saveRememberedLogin } from "@/lib/auth-storage";
 type Mode = "login" | "register";
 
 const INPUT_CLS =
-  "h-11 w-full rounded-lg border border-[var(--offer-line)] bg-[var(--offer-canvas)] px-3.5 text-sm text-[var(--offer-text)] outline-none transition focus:border-[var(--offer-accent)] focus:ring-2 focus:ring-indigo-400/25";
+  "h-11 w-full rounded-xl border border-slate-200 bg-white/95 px-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
 
 export default function AuthModal({
   open,
@@ -116,19 +116,23 @@ export default function AuthModal({
       <button
         type="button"
         aria-label="关闭"
-        className="fixed inset-0 bg-black/60 backdrop-blur-[3px]"
+        className="fixed inset-0 bg-slate-900/28 backdrop-blur-sm"
         onClick={onClose}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="animate-fade-up relative z-10 w-full max-w-[420px] rounded-2xl border border-[var(--offer-line)] bg-[var(--offer-panel)] p-6 text-[var(--offer-text)] shadow-2xl shadow-black/45 sm:p-8"
+        className="animate-fade-up relative z-10 w-full max-w-[420px] overflow-hidden rounded-3xl border border-blue-200/80 bg-white/96 p-6 text-slate-900 shadow-[0_28px_80px_-24px_rgba(37,99,235,0.32)] backdrop-blur-xl sm:p-8"
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400"
+        />
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-[var(--offer-muted)] transition hover:bg-[var(--offer-raised)] hover:text-white"
+          className="absolute right-4 top-4 grid h-8 w-8 cursor-pointer place-items-center rounded-xl border border-slate-200/85 bg-slate-100/80 text-slate-500 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
           aria-label="关闭弹窗"
         >
           ✕
@@ -178,12 +182,12 @@ export default function AuthModal({
             </label>
           ) : null}
           {error && (
-            <p role="alert" className="rounded-lg bg-red-950/70 px-3 py-2 text-sm text-red-200">{error}</p>
+            <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm text-rose-700">{error}</p>
           )}
           <button
             type="submit"
             disabled={loading}
-            className="mt-1 h-11 cursor-pointer rounded-lg bg-[var(--offer-primary)] text-sm font-semibold text-white transition hover:bg-[var(--offer-primary-hover)] disabled:opacity-50"
+            className="mt-1 h-11 cursor-pointer rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 text-sm font-semibold text-white shadow-[0_8px_22px_-8px_rgba(37,99,235,0.55)] transition hover:brightness-105 disabled:opacity-50"
           >
             {loading ? (mode === "login" ? "登录中…" : "注册中…") : mode === "login" ? "登录" : "注册"}
           </button>
@@ -195,7 +199,7 @@ export default function AuthModal({
               <button
                 type="button"
                 onClick={() => switchMode("register")}
-                className="cursor-pointer font-medium text-[var(--offer-accent)] hover:underline"
+                className="ml-1 inline-flex cursor-pointer items-center rounded-lg border border-blue-200/80 bg-blue-50/85 px-2.5 py-1 text-xs font-semibold text-blue-700 transition hover:border-blue-400 hover:bg-blue-100"
               >
                 注册账号
               </button>
@@ -206,7 +210,7 @@ export default function AuthModal({
               <button
                 type="button"
                 onClick={() => switchMode("login")}
-                className="cursor-pointer font-medium text-[var(--offer-accent)] hover:underline"
+                className="ml-1 inline-flex cursor-pointer items-center rounded-lg border border-blue-200/80 bg-blue-50/85 px-2.5 py-1 text-xs font-semibold text-blue-700 transition hover:border-blue-400 hover:bg-blue-100"
               >
                 去登录
               </button>

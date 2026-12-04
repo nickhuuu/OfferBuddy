@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import AppShell from "@/components/AppShell";
+import { withBase } from "@/lib/demo";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "OfferBuddy · AI 技术面训练",
   description: "用自己的简历练技术面。OfferBuddy 提供项目追问、在线编程判题和逐题复盘。",
-  icons: { icon: { url: "/offerbuddy.svg", type: "image/svg+xml" } },
+  icons: { icon: { url: withBase("/offerbuddy.svg"), type: "image/svg+xml" } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -36,8 +36,10 @@ function fmtTime(iso: string): string {
 }
 
 function fmtCost(v: number): string {
-  if (v < 0.01) return `${(v * 100).toFixed(2)} 分`;
-  return `¥${v.toFixed(4)}`;
+  const n = Number(v) || 0;
+  if (n === 0) return "0.00 元";
+  if (n < 0.01) return `${n.toFixed(4)} 元`;
+  return `${n.toFixed(2)} 元`;
 }
 
 function fmtTokens(n: number): string {
@@ -145,7 +147,7 @@ export default function UsagePage() {
                   <span>
                     {fmtTokens(r.input_tokens)} / {fmtTokens(r.output_tokens)}
                   </span>
-                  <span className="w-16 text-right font-medium text-zinc-600 dark:text-zinc-300">
+                  <span className="w-20 text-right font-medium text-zinc-600 dark:text-zinc-300">
                     {fmtCost(r.cost_yuan)}
                   </span>
                   <span>{fmtTime(r.created_at)}</span>

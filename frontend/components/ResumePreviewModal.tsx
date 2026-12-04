@@ -234,7 +234,7 @@ export default function ResumePreviewModal({
                   <button
                     type="button"
                     onClick={() => setMode("text")}
-                    className="text-xs text-sky-600 hover:text-sky-700"
+                    className="cursor-pointer rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
                   >
                     切换到文本预览
                   </button>

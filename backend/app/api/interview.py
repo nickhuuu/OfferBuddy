@@ -132,7 +132,139 @@ def _save_state(session: InterviewSession, state: InterviewState) -> None:
     session.stages = state.stage
     session.current_q_index = state.cursor
     session.rounds_used = state.rounds_used
+    session.question_count = state.total_rounds
     session.plan_json = json.dumps(state.plan, ensure_ascii=False)
+
+
+_STAGE_TYPE_LABELS = {
+    "project": "项目深挖",
+    "ba_gu": "技术问答",
+    "coding": "手撕算法",
+    "hr": "综合 / HR",
+}
+
+
+def _build_progress_meta(state: InterviewState) -> dict:
+    """派生前端可读的完整阶段进度、主问进度与追问状态（不改变引擎状态机）。"""
+    plan = state.plan or []
+    total_questions = len(plan)
+    intro_done = bool((state.intro_text or "").strip()) or state.stage != "INTRO"
+    answered_total = (1 if intro_done else 0) + int(state.rounds_used or 0)
+
+    # 按 plan 出现顺序归组各个正式阶段（保持实际面试推进顺序）
+    grouped: list[dict] = []
+    for idx, q in enumerate(plan):
+        qtype = str(q.get("type") or "project")
+        if not grouped or grouped[-1]["key"] != qtype:
+            grouped.append(
+                {
+                    "key": qtype,
+                    "label": _STAGE_TYPE_LABELS.get(qtype, "技术问答"),
+                    "indices": [idx],
+                }
+            )
+        else:
+            grouped[-1]["indices"].append(idx)
+
+    stages: list[dict] = [
+        {
+            "key": "intro",
+            "label": "自我介绍",
+            "total": 1,
+            "completed": 1 if intro_done else 0,
+            "status": "done" if intro_done else "active",
+        }
+    ]
+
+    current_stage_key = "intro" if state.stage == "INTRO" else ("summary" if state.stage in ("SUMMARIZING", "FINISHED") else "")
+    current_stage_label = "自我介绍" if state.stage == "INTRO" else ("终评报告" if state.stage in ("SUMMARIZING", "FINISHED") else "")
+    current_stage_index = 1 if state.stage == "INTRO" else 0
+    current_stage_total = 1 if state.stage == "INTRO" else 0
+
+    for g in grouped:
+        indices: list[int] = g["indices"]
+        first_i, last_i = indices[0], indices[-1]
+        total_in_group = len(indices)
+        if state.stage == "INTRO":
+            completed = 0
+            st = "pending"
+        elif state.stage in ("SUMMARIZING", "FINISHED"):
+            completed = total_in_group
+            st = "done"
+        else:
+            if state.cursor > last_i:
+                completed = total_in_group
+                st = "done"
+            elif state.cursor < first_i:
+                completed = 0
+                st = "pending"
+            else:
+                completed = state.cursor - first_i
+                st = "active"
+                current_stage_key = g["key"]
+                current_stage_label = g["label"]
+                current_stage_index = (state.cursor - first_i) + 1
+                current_stage_total = total_in_group
+        stages.append(
+            {
+                "key": g["key"],
+                "label": g["label"],
+                "total": total_in_group,
+                "completed": completed,
+                "status": st,
+            }
+        )
+
+    stages.append(
+        {
+            "key": "summary",
+            "label": "终评报告",
+            "total": 1,
+            "completed": 1 if state.stage == "FINISHED" else 0,
+            "status": "done" if state.stage == "FINISHED" else ("active" if state.stage == "SUMMARIZING" else "pending"),
+        }
+    )
+
+    current_question_index = 0
+    current_question_type = ""
+    current_question_topic = ""
+    current_followup_round = 0
+    if state.stage == "ASKING" and 0 <= state.cursor < total_questions:
+        q = plan[state.cursor]
+        qid = f"q{state.cursor + 1}"
+        pq = (state.per_question or {}).get(qid) or {}
+        current_question_index = state.cursor + 1
+        current_question_type = str(q.get("type") or "")
+        current_question_topic = str(q.get("topic") or "")
+        current_followup_round = int(pq.get("followups_so_far") or 0)
+    elif state.stage in ("SUMMARIZING", "FINISHED"):
+        current_question_index = total_questions
+
+    # 进度百分比按「1(自我介绍) + 主问题数」平稳推进
+    total_steps = 1 + total_questions
+    if state.stage in ("SUMMARIZING", "FINISHED"):
+        completed_steps = total_steps
+    elif state.stage == "INTRO":
+        completed_steps = 0
+    else:
+        completed_steps = 1 + min(state.cursor, total_questions)
+
+    return {
+        "intro_done": intro_done,
+        "answered_total": answered_total,
+        "total_questions": total_questions,
+        "current_question_index": current_question_index,
+        "current_question_type": current_question_type,
+        "current_question_topic": current_question_topic,
+        "current_followup_round": current_followup_round,
+        "current_stage_key": current_stage_key,
+        "current_stage_label": current_stage_label,
+        "current_stage_index": current_stage_index,
+        "current_stage_total": current_stage_total,
+        "completed_steps": completed_steps,
+        "total_steps": total_steps,
+        "stages": stages,
+    }
 
 
 def _build_session_view(session: InterviewSession, state: InterviewState) -> dict:
@@ -161,6 +293,9 @@ def _build_session_view(session: InterviewSession, state: InterviewState) -> dic
         "current_coding": current_coding,
         "rounds_used": state.rounds_used,
         "total_rounds": state.total_rounds,
+        "adaptive_rounds": bool(getattr(state, "adaptive_rounds", False)),
+        "adaptive_reason": str(getattr(state, "adaptive_reason", "") or ""),
+        **_build_progress_meta(state),
     }
 
 
@@ -656,6 +791,7 @@ def _plan_session_background(session_id: int, user_id: int, payload: dict, meta:
             practice_focus=meta.get("practice_focus") or "",
             skip_coding=bool(meta.get("skip_coding")),
             review_mode=bool(payload.get("review_mode")),
+            adaptive_rounds=bool(payload.get("adaptive_rounds", False)),
             avoid_topics=list(meta.get("avoid_topics") or []),
             asked_norms=set(meta.get("asked_norms") or []),
         )
@@ -801,6 +937,7 @@ def create_session(
             "dedup_scope": payload.dedup_scope,
             "avoid_topic_count": len(avoid_topics),
             "review_mode": bool(payload.review_mode),
+            "adaptive_rounds": bool(payload.adaptive_rounds),
             "question_count": payload.question_count,
             "used_platform_key": platform,
             "platform_quota_remaining": int(current_user.platform_quota or 0),

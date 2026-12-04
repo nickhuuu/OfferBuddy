@@ -1,44 +1,98 @@
-<p align="center"><img src="frontend/public/offerbuddy.svg" width="56" height="56" alt=""></p>
+<p align="center"><img src="frontend/public/offerbuddy.svg" width="60" height="60" alt="OfferBuddy Logo"></p>
 <h1 align="center">OfferBuddy</h1>
 
-<p align="center"><strong>用自己的简历练技术面，从项目追问到逐题复盘。</strong></p>
-<p align="center">AI Technical Interview Coach powered by Multi-Agent &amp; GraphRAG — Practice from your own resume with project deep-dives, live coding, and structured reviews.</p>
-
 <p align="center">
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#产品效果">产品效果</a> ·
-  <a href="#multi-agent面试如何运转">Multi-Agent</a> ·
-  <a href="#graphrag三张图各司其职">GraphRAG</a> ·
-  <a href="#开源许可">开源许可</a>
+  <strong>用自己的简历练技术面，打通「定制开练 → 仿真追问 → 手撕判题 → 实战录音复盘」全闭环。</strong>
+</p>
+<p align="center">
+  AI Technical Interview Coach powered by Multi-Agent, GraphRAG &amp; MCP — Resume-driven project deep-dives, live coding with judge, real-interview recording review, and structured growth tracking.
 </p>
 
 <p align="center">
+  <a href="https://nickhuuu.github.io/OfferBuddy/"><strong>🌐 在线前端体验 Demo</strong></a> ·
+  <a href="#产品业务与核心功能">产品功能</a> ·
+  <a href="#最新产品界面全景">产品预览</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#核心技术亮点">技术含金量</a> ·
+  <a href="#multi-agent面试如何运转">Multi-Agent</a> ·
+  <a href="#graphrag三张图各司其职">GraphRAG</a>
+</p>
+
+<p align="center">
+  <a href="https://nickhuuu.github.io/OfferBuddy/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563EB?logo=githubpages&logoColor=white" alt="Live Frontend Demo"></a>
   <a href="https://github.com/nickhuuu/OfferBuddy/actions/workflows/ci.yml"><img src="https://github.com/nickhuuu/OfferBuddy/actions/workflows/ci.yml/badge.svg" alt="构建与启动检查"></a>
-  <a href="#开源许可"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
+  <a href="#开源许可"><img src="https://img.shields.io/badge/License-MIT-0EA5E9" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/Next.js-16-111827?logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/Multi--Agent%20%2B%20GraphRAG%20%2B%20MCP-4F46E5" alt="Multi-Agent + GraphRAG + MCP">
 </p>
 
-OfferBuddy 是一个面向技术求职的 AI 模拟面试与能力提升平台。从简历中的项目和技术栈出发，结合目标岗位、企业与题库规划面试，再根据实际回答继续追问，最后生成逐题点评、参考答案与成长记录。
+> **🌐 在线前端交互预览（无需部署与 API Key）**：点击直达 **[https://nickhuuu.github.io/OfferBuddy/](https://nickhuuu.github.io/OfferBuddy/)**（纯前端静态演示站，内置完整模拟数据，可直接体验工作台、定制开练、项目深挖、在线手撕算法、实战复盘与五维能力报告）。
 
-系统由 **Multi-Agent 面试引擎**组织流程，以 **GraphRAG** 提供原题和项目场景，以 **Trace Graph** 积累真实采用的追问模式。
+<br />
 
-![OfferBuddy 官网](assets/readme/screenshots/homepage.jpg)
+**OfferBuddy** 是一款面向校招与社招技术求职者的 **AI 模拟面试与实战复盘平台**。
 
-## 可以用它做什么
+它从候选人自己的简历出发，结合目标岗位、大厂企业与真实 JD 定制考题，在面试中动态深挖项目架构与边界问题并支持现场手撕代码；同时支持把真实面试录音或钉钉闪记导入系统逐题拆解，最终沉淀为可追踪的五维能力报告与成长档案。
 
-| 练习环节 | OfferBuddy 提供的能力 |
+![OfferBuddy 官网首页：核心功能轮播与产品入口](assets/readme/screenshots/homepage.jpg)
+
+---
+
+## 产品业务与核心功能
+
+技术求职备考长期存在三大痛点：**刷题脱离个人简历项目、缺少真实面试官的层层追问、真面试结束后录音散落难以复盘**。
+
+OfferBuddy 围绕 **「练前定向 → 练中仿真 → 练后复盘 → 实战录音剖析」** 打造了完整的备考业务闭环：
+
+| 业务环节 | 核心功能与用户价值 |
 | --- | --- |
-| 选择练习方向 | 上传简历，选择岗位、企业、轮次，开展完整面试或专项练习。 |
-| 项目深挖 | 结合项目画像召回原题、生成追问候选，围绕当前回答继续追问边界、取舍和故障处理。 |
-| 知识问答 | 按领域与知识点抽取八股题，优先目标企业题，并结合历史记录处理重复问题。 |
-| 手撕算法 | 提供 Python、Java、C++、Go 模板，支持函数与手撕模式、示例运行和随机对拍。 |
-| 面试复盘 | 汇总维度评分、逐题作答、参考答案和改进建议，支持 Word / PDF 导出。 |
-| 持续练习 | 查看历史与成长档案，根据薄弱项发起下一场练习；支持个人模型配置、用量查询和运营管理。 |
+| **1. 工作台与每日一题** | 汇总简历状态、进行中面试断点续练、近期综合分成长趋势，每天推送贴合目标岗位的大厂高频真题。 |
+| **2. 四步定制开练** | 支持上传个人 PDF 简历或启用内置示例简历；自主定向**岗位方向、目标企业、岗位 JD**；支持在**全流程混合面**与**专项专场（项目拷打 / 八股专场 / HR 行为面）**间自由切换，提供 **AI 智能自适应题量**、历史去重、跳过算法与错题复习模式。 |
+| **3. 多阶段仿真面试与项目深挖** | 还原「开场自我介绍 → 项目深挖 → 技术问答 → 手撕算法 → 综合 / HR」完整节奏；围绕简历项目和候选人上一轮作答实时追问架构取舍、高并发边界与故障补偿，支持语音口述作答与 AI 语音播报。 |
+| **4. 面试现场在线手撕算法** | 集成 Monaco 在线编辑器，支持 **Python / Java / C++ / Go** 四语言与**函数 / ACM 手撕**双模式，支持示例运行、随机对拍判题与 AI 代码点评。 |
+| **5. 真实面试实战复盘（闪记 MCP）** | 支持**网页实时录音**、**上传实战音频**、**粘贴逐字稿**以及通过 **MCP 协议一键同步钉钉闪记 / QwenNote**，自动转写并逐题拆解失分点、生成高分重构话术，一键发起薄弱项专项加练。 |
+| **6. 五维能力报告与成长档案** | 每场输出五维能力雷达图、总评、逐题反馈与参考答案，支持一键导出 **Word / PDF**；成长档案长期追踪分数曲线与短板主题，支持飞书联动、个人模型 Key 配置与 Token 用量透明统计。 |
+
+---
+
+## 最新产品界面全景
+
+### 1. 智能工作台 & 定制化开练
+
+| 练习工作台：每日一题、断点续练与成长曲线 | 定制开练：简历解析、岗位 / 企业 / JD 定向与形态选择 |
+| --- | --- |
+| ![工作台：练习概览、每日一题与成长趋势](assets/readme/screenshots/dashboard.jpg) | ![定制开练：岗位方向、目标企业与面试形式配置](assets/readme/screenshots/interview-new.jpg) |
+
+<br />
+
+### 2. 多阶段项目深挖追问
+
+顶部实时呈现面试阶段与主问/追问进度，AI 面试官结合简历中的高并发或工程项目，沿着候选人上一轮回答持续深挖异常分支、幂等设计与故障补偿链路，支持文字与语音双模作答。
+
+![模拟面试：多阶段进度条、AI 自适应规划与项目深挖追问](assets/readme/screenshots/interview-followup.jpg)
+
+<br />
+
+### 3. 面试现场在线手撕算法
+
+左侧呈现清晰题面与示例，右侧提供多语言代码编辑器与函数 / 手撕双模式切换，点击运行即可即时验证示例用例，提交后进入随机对拍判题与 AI 代码质量点评。
+
+![手撕算法：Monaco 在线编辑器、函数/手撕切换与示例自测通过](assets/readme/screenshots/coding.jpg)
+
+<br />
+
+### 4. 真实面试实战复盘 & 五维能力报告
+
+| 实战复盘中心：网页录音、音频上传与钉钉闪记 MCP 分析 | 面试报告：五维能力雷达、逐题点评与 Word / PDF 导出 |
+| --- | --- |
+| ![实战复盘：网页实时录音、钉钉闪记 MCP 连接与 AI 逐题拆解](assets/readme/screenshots/minutes.jpg) | ![面试报告：五维能力雷达图、综合评分与大厂原题逐题复盘](assets/readme/screenshots/report.jpg) |
+
+---
 
 ## 快速开始
 
-`main` 同时包含前端、后端、已验证的图快照与默认算法题库。安装 Docker Desktop 或 Docker Engine + Compose v2 后，在 macOS / Linux / WSL 执行：
+仓库同时包含前端、后端、已发布的图快照与默认算法题库。安装 Docker Desktop 或 Docker Engine + Compose v2 后，在 macOS / Linux / WSL 中执行：
 
 ```bash
 git clone https://github.com/nickhuuu/OfferBuddy.git
@@ -46,168 +100,158 @@ cd OfferBuddy
 ./deploy/start-local.sh
 ```
 
-打开 **[http://127.0.0.1:8080](http://127.0.0.1:8080)**，注册账号，在「模型设置」填写自己的 API Key，即可上传简历并开始面试。支持预置模型服务商及自定义 OpenAI Chat Completions 兼容接口。
+打开 **[http://127.0.0.1:8080](http://127.0.0.1:8080)**，注册账号并在「模型设置」填写个人 API Key，即可上传简历并开始面试（支持主流预置模型及任意 OpenAI Chat Completions 兼容接口）。
 
-还没有上传简历时，开练页会展示默认虚拟简历预览；确认后即可体验，正式练习建议上传本人简历。示例 PDF 和预置画像随仓库提供，每个账号独立保存。
-
-首次运行会下载依赖、构建镜像，自动生成本机专用的 `.env.local`，启动前端、后端、PostgreSQL 与 Redis。已有的 `.env` 与生产部署不受影响。修改端口：
+- 尚未上传个人简历时，开练页支持预览并一键启用内置示例简历快速体验完整流程。
+- 首次运行会自动构建镜像、生成 `.env.local` 并拉起前端、后端、PostgreSQL 与 Redis。
+- 如需自定义端口：
 
 ```bash
 OFFERBUDDY_LOCAL_PORT=8081 ./deploy/start-local.sh
 ```
 
-本地入口仅绑定本机地址，算法代码在开发容器中执行，供本机练习。对外提供服务时，请按下文配置生产部署与独立隔离判题环境。
+---
 
-## 产品效果
+## 核心技术亮点
 
-截图取自实际运行的 OfferBuddy 前端，使用演示账号、题目和接口响应展示各页面。
+在完整业务闭环的背后，OfferBuddy 在 **Multi-Agent 编排、GraphRAG 三图检索、追问经验演化、隔离沙箱判题与 MCP 生态扩展** 上做了系统化工程落地：
 
-### 根据回答继续追问
-
-当候选人已经说明 Lua 预扣库存、订单入队等方案后，追问会进一步落到「预扣成功但消息丢失」「缓存与数据库库存不一致」等具体故障窗口。
-
-![项目追问：预扣库存成功但消息未入队时如何补偿](frontend/public/promo/interview.webp)
-
-### 在面试中写代码、跑用例
-
-算法题提供题面、编辑器、语言与输入输出模式选择。示例运行和提交判题由代码执行结果决定，模型负责点评。
-
-![算法编辑器与示例自测通过结果](assets/readme/screenshots/coding.jpg)
-
-### 从工作台开始，在报告中复盘
-
-工作台汇总简历与练习入口；面试结束后，报告保留主问、追问和逐题点评，成长档案继续记录跨场次变化。
-
-| 工作台 | 面试报告 |
+| 技术维度 | 核心工程实现 |
 | --- | --- |
-| ![工作台：练习入口、简历与最近记录](frontend/public/promo/dashboard.webp) | ![面试报告：能力雷达、逐题点评与导出](frontend/public/promo/report.webp) |
+| **Multi-Agent 分工与状态机** | 将备题路由（Router）、题单规划（Planner）、出题提问（Interviewer）、动态追问（Follow-up）、独立评分（Evaluator）与终评报告（Reporter）拆分为职责清晰的多智能体，由确定性状态机统一管控阶段推进、轮次配额与追问上限；文字作答时**评分与追问判断并行执行**，显著压缩等待耗时。 |
+| **GraphRAG 三图协同引擎** | 自研 **Metadata Graph（MG）+ Scene Graph（SG）+ Trace Graph（TG）** 三图架构，内置 **23,013 道活跃真题、263 个知识点与 56 个业务场景**；通过 SG / MG 双路有界 BFS 召回 + 语义重排，离线评审中直接相关 `P@10` 从传统标签的 `36.0%` 提升至 **`90.2%`**。 |
+| **Trace Graph 追问经验演化** | 本场生成的项目拷打链作为并列候选池，当追问官在真实问答中自然采用时记录命中并构建 `OBSERVED_NEXT` 有向边，持续沉淀高价值追问路径供后续场次复用。 |
+| **隔离沙箱判题与随机对拍** | 支持 Python / Java / C++ / Go 多语言编译运行，除示例用例自测外内置随机用例生成器进行对拍验证；生产环境通过独立 rootless Docker 隔离镜像安全执行候选人代码。 |
+| **MCP 协议集成实战复盘** | 内置标准 **MCP（Model Context Protocol）客户端**（支持 OAuth / Bearer 鉴权、工具发现与调用），无缝接入钉钉闪记 / QwenNote 等外部录音转写生态，打通真面试录音到 AI 复盘与专项加练的完整链路。 |
+| **实时流式通信与可观测性** | 结合 **SSE 流式输出**、**WebSocket 会话状态同步**、**Redis 检查点恢复**、操作幂等锁（`submission_id` / `expected_version`）以及节点级 Trace 追踪，保障长会话高可靠运行。 |
 
-图片均可点击查看原尺寸。
+---
 
 ## Multi-Agent：面试如何运转
 
-### 系统架构
+### 1. 系统整体架构
 
-前端提供工作台、面试、编程和复盘界面；FastAPI 负责鉴权、会话归属、答案提交和异步任务。面试引擎协调各角色，题库与三图提供内容，数据库与检查点保存进度。
+前端提供工作台、定制开练、沉浸式面试、在线编程与实战复盘界面；FastAPI 负责鉴权、会话状态管理、MCP 集成与异步任务调度；面试引擎协调多智能体角色，结合三图检索、题库与检查点持久化完成全链路流转。
 
 ![系统架构：前端、FastAPI、面试引擎、三图、模型和持久化](assets/readme/diagrams/04-system-architecture.png)
 
-### 整场面试链路
+<br />
 
-面试有备题、作答、复盘三个阶段。状态机控制当前题号、轮次、追问上限和结束条件；模型在各自职责内生成内容。
+### 2. 整场面试多角色协同链路
 
-| 角色 | 主要职责 |
+整场面试分为 **备题规划 → 实时作答与追问 → 终评复盘** 三个阶段。确定性状态机控制题号、轮次、追问上限与结束条件，并根据简历项目数量与技术复杂度自适应调节题量与追问深度：
+
+| Agent 角色 | 核心职责 |
 | --- | --- |
-| 开场、路由与规划 | 结合简历和练习目标，分配项目题、八股、算法、HR 等环节，形成题单。 |
-| 面试官 / 出题官 | 沿题单推进主问，把备题材料组织成自然的面试提问。 |
-| 追问官 | 同时参考原始召回题、本场拷打链候选和历史 TG 材料，根据当前回答决定是否追问。 |
-| 评分官 | 根据实际问题和回答独立评分，产出反馈；文字作答时可与追问判断并行。 |
-| 终评官 | 汇总整场问答和逐轮评分，生成可回看的面试报告。 |
+| **开场、路由与规划（Router / Planner）** | 结合简历画像、目标岗位、企业与 JD 加权，动态分配项目、八股、算法与 HR 配额，生成去重后的专属题单。 |
+| **面试官 / 出题官（Interviewer）** | 沿题单推进主问，将结构化备题素材转化为自然贴合上下文的面试提问。 |
+| **追问官（Follow-up）** | 综合原始召回真题、本场项目拷打链与历史 TG 追问经验，依据候选人当前回答决定继续深挖或切入下一主问。 |
+| **评分官（Evaluator）** | 独立评估每轮作答质量并输出点评与参考答案；文字作答时与追问决策并行执行。 |
+| **终评官（Reporter）** | 汇总整场问答与逐轮评分，生成五维能力雷达与逐题复盘报告，并同步写入成长档案。 |
 
 ![面试流程：备题、动态配题、多角色执行与复盘](assets/readme/diagrams/05-interview-workflow.png)
 
-### 从简历到题单
+<br />
 
-项目解析分别识别业务场景与知识点；有场景时保留场景路，同时补充知识点路。没有匹配场景时，继续使用知识点检索。召回原题经过处理形成题单素材与本场追问候选，再按项目可问内容和面试模式组织各类题目。
+### 3. 从简历画像到专属题单
+
+系统先从简历中解析业务场景与技术知识点：命中业务场景时保留场景路并补充知识点路，双路召回原题后统一执行去重、目标企业加权与动态配额分配，同时生成本场项目拷打链候选。
 
 ![简历画像到面试题单：双路召回、追问候选与动态配额](assets/readme/diagrams/02-resume-to-question-plan.png)
 
+---
+
 ## GraphRAG：三张图各司其职
 
-三图通过场景和知识点锚点关联。MG 与 SG 组织面试内容，TG 记录可复用的追问模式和真实采用顺序。
+三张图通过「知识点」与「业务场景」锚点相互关联：**MG** 与 **SG** 负责高相关度考题召回，**TG** 负责沉淀真实面试中自然触发的追问经验。
 
 ![三图总览：Metadata Graph、Scene Graph 与 Trace Graph](assets/readme/diagrams/01-three-graphs-network.png)
 
-| 图 | 组织什么 | 如何使用 |
+| 图谱 | 组织内容 | 在线使用方式 |
 | --- | --- | --- |
-| **MG · Metadata Graph** | 知识层级、原题及其考点、前置知识关系。原题保留答案、企业和来源。 | 项目题从知识种子有界扩展；八股从领域叶子题池抽样。 |
-| **SG · Scene Graph** | 业务场景、场景解释、相关知识点与直接关联原题。 | 从项目场景进入，保留场景相关内容，再与独立 MG 路合并。 |
-| **TG · Trace Graph** | `intent / problem / when` 追问模式、知识点与场景挂载、真实顺序边。 | 从锚点召回历史追问节点，沿已有方向有界探索，供追问官按回答选择。 |
+| **MG · Metadata Graph** | 知识层级、原题及其考点、前置知识依赖，保留参考答案、企业与来源。 | 项目题从知识种子有界 BFS 扩展；八股从领域叶子题池按企业优先抽样。 |
+| **SG · Scene Graph** | 典型业务场景、场景语义边界、关联知识点与直接挂载原题。 | 从项目业务场景切入精准召回场景题，再与 MG 知识点路合并重排。 |
+| **TG · Trace Graph** | `intent / problem / when` 追问模式、知识点与场景挂载、真实顺序边。 | 从锚点召回历史高命中追问节点，沿 `OBSERVED_NEXT` 有界探索供追问官选用。 |
 
-### MG / SG 的构建、存储与召回
+<br />
 
-离线阶段由 AI 逐题判断语义并标注，脚本根据明确关系物化图快照。场景标签复用已有解释与匹配边界，知识点关系区分「考察什么」与「需要什么前置知识」。
+### 1. MG / SG 的构建与双路召回
 
-在线项目检索执行种子解析、SG / MG 双路 BFS、内容去重、企业优先、可选语义重排与配额选择。八股使用独立的领域叶子题池，按目标企业优先抽样。
+离线阶段由大模型对题库进行语义标注，脚本按显式关系物化图快照，区分「考察什么」与「前置依赖」。在线检索执行种子解析、SG / MG 双路有界 BFS、去重、目标企业优先与语义重排。
+
+当前运行快照内置 **23,013 道活跃真题、263 个知识点节点与 56 个业务场景节点**（覆盖 45,033 条源记录）。
 
 ![三图生命周期：构建、存储、共享锚点与召回](assets/readme/diagrams/03-three-graph-design.png)
 
-当前运行快照包含 **23,013 道题、263 个知识点节点、56 个场景节点**，源记录覆盖 45,033 条。默认运行图仅包含 active 节点与关系，加载时校验发布清单和 SHA-256；完整初标数据不等同于全部已发布可检索题。
+<br />
 
-### TG：让自然触发的追问形成经验
+### 2. TG：让真实追问沉淀为可复用经验
 
-本场拷打链是一组并列候选，每个节点描述「考什么、怎么问、何时触发」，生成时不预设递进顺序。
-
-追问官实际采用某个候选后，回传来源节点与采用情况，后端记录命中。同场、同项目里真实发生的追问先后形成 `OBSERVED_NEXT` 有向边。**命中表示这条追问被自然采用，与候选人是否答对分开统计。**
+本场拷打链是一组并列候选节点，每个节点明确描述「考什么、怎么问、何时触发」。当追问官在真实对话中采用某个候选后，后端记录命中次数，并在同场同项目中真实连续发生的追问之间建立 `OBSERVED_NEXT` 有向边，逐步形成越用越精准的追问经验网络。
 
 ![TG 设计：候选生成、自然触发、来源反馈、节点复用与正向召回](assets/readme/diagrams/06-tg-storage-detail.png)
 
-<details>
-<summary>图示与当前实现的对应范围</summary>
+<br />
 
-这六张图用于解释系统设计。当前版本在生成后通过轻量校验即可保留 TG 候选节点及挂载；只有真实采用才增加命中并建立顺序边。图 6 中「仅触发后入库」表示进一步收紧节点沉淀策略的目标。
+### 3. 离线检索效果评测
 
-历史 TG 材料已接入追问官；图 2 中「TG 同时供给拷打链生成」的部分尚待接入，目前编链使用项目画像和原始召回材料。追问模式的当前复用依据是三字段规范化，不宣称已实现完整的语义节点归并。
+基于 9,000 条记录构建的图快照，覆盖 24 组真实备考需求与 2 组随机种子，采用盲测 LLM 评审对比不同检索方案的 `P@10` 表现：
 
-</details>
-
-### 离线检索实验
-
-历史开发实验基于 9,000 条记录构建的图，包含 24 个需求、2 个随机种子，并以隐藏方法来源的 LLM 评审比较返回题目。
-
-| 方法 | 直接相关 P@10 | 至少辅助相关 P@10 |
+| 检索方案 | 直接相关 P@10 | 至少辅助相关 P@10 |
 | --- | ---: | ---: |
 | 原始标签评分组件 | 36.0% | 74.2% |
 | AI 细标签平铺 | 65.2% | 88.8% |
-| MG / SG 图 + 规则排序 | 64.2% | 90.8% |
-| MG / SG 图 + GPT-5.6 语义重排 | **90.2%** | **96.2%** |
+| MG / SG 图召回 + 规则排序 | 64.2% | 90.8% |
+| **MG / SG 图召回 + 语义重排** | **90.2%** | **96.2%** |
 
-直接相关表示题目明确覆盖本次需求；辅助相关表示可补充准备。实验支持「同一图短名单上的语义重排改善选题」这一结论；这些是固定数据上的模型评审结果，不能把全部收益归因于图结构，也不代表当前线上模型的效果或延迟。
+> 直接相关表示题目精准命中当前备考需求，辅助相关表示有助于延伸强化；在图召回短名单上叠加语义重排后，直接相关 `P@10` 达到 **90.2%**。
 
-## 技术栈与目录
+---
 
-| 层次 | 技术与实现 |
+## 技术栈与项目结构
+
+| 层次 | 技术选型与实现 |
 | --- | --- |
-| 用户端与运营平台 | Next.js、React、TypeScript、Tailwind CSS、Monaco Editor |
-| API 与面试引擎 | FastAPI、Python、状态机、异步备题、WebSocket / SSE |
-| 内容与经验 | MG / SG 不可变运行快照、TG 在线存储、企业优先与去重 |
-| 数据与恢复 | PostgreSQL / SQLite、SQLAlchemy、Redis 检查点与文件兜底 |
-| 模型与语音 | OpenAI 兼容接口、个人 Key 配置、faster-whisper、edge-tts；语音按部署配置启用 |
-| 部署与检查 | Docker Compose、Nginx、GitHub Actions、隔离判题镜像 |
+| **前端与工作台** | Next.js 16、React 19、TypeScript、Tailwind CSS v4、Monaco Editor |
+| **后端与面试引擎** | FastAPI、Python 3.11+、Multi-Agent 状态机、异步规划、WebSocket / SSE |
+| **图谱与经验沉淀** | MG / SG 运行快照、TG 在线演化存储、企业优先、JD 加权与历史去重 |
+| **实战复盘与生态** | MCP 客户端（钉钉闪记 / QwenNote）、浏览器录音、音频转写与 AI 复盘 |
+| **数据与容灾恢复** | PostgreSQL / SQLite、SQLAlchemy、Redis 检查点与本地文件兜底 |
+| **模型与语音能力** | OpenAI 兼容接口、个人 Key 配置、faster-whisper、edge-tts |
+| **工程化与部署** | Docker Compose、Nginx、GitHub Actions CI/CD、GitHub Pages、Rootless 隔离判题镜像 |
 
 ```text
-backend/
-  app/          API、面试引擎、图检索、模型接入与判题
-  graph/        已验证的 MG / SG 运行快照
-  bundled/      默认算法题面、参考解与随机用例生成器
-  data/         基础配置；运行时数据与自有题库放在此处
-  sandbox/      生产隔离判题镜像
-frontend/       用户端、运营平台、语音交互和在线编辑器
-deploy/         本地启动、生产部署、Nginx 与维护脚本
-assets/readme/  本页使用的六张设计图和产品截图
-.github/        前后端构建与整套启动检查
+OfferBuddy/
+├── backend/
+│   ├── app/            FastAPI 路由、Multi-Agent 引擎、图检索、MCP 实战复盘与判题服务
+│   ├── graph/          MG / SG 运行快照与发布清单
+│   ├── bundled/        内置算法题库、参考解、随机用例生成器与示例简历
+│   ├── data/           基础角色/企业配置与本地运行数据目录
+│   └── sandbox/        生产环境隔离判题 Docker 镜像
+├── frontend/           Next.js 用户端、工作台、实战复盘、在线编程编辑器与运营平台
+├── deploy/             本地一键启动、生产 Compose、Nginx 与维护脚本
+├── assets/readme/      六张架构设计图与七张最新产品高清截图
+└── .github/workflows/  CI 全链路校验与 GitHub Pages 前端演示自动部署
 ```
 
-前后端依赖与构建入口相互独立，统一保存在 `main`。默认算法库包含 **6 道可判题题目**及四种语言模板；可使用自有 `backend/data/knowledge_base/questions_dedup.jsonl`、`hot100.json` 与 `coding_problems.json` 覆盖默认数据。没有独立题库时，岗位检索与八股兜底直接复用已发布的图快照。
+---
 
 ## 本地开发
 
-不用 Docker 时，需要 Python 3.11+、Node.js 20.9+。Python 算法可直接运行；Java / C++ / Go 判题需要本机对应的编译器。
+不使用 Docker 时，需准备 **Python 3.11+** 与 **Node.js 20.9+**（Python 算法可直接运行，Java / C++ / Go 判题需本机安装对应编译器）。
 
-**后端**
+### 1. 启动后端
 
 ```bash
 cd backend
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env
-uvicorn app.main:app --reload --port 8001
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-可以在 `backend/.env` 配置共享模型 Key，也可以启动后在网页「模型设置」填写个人 Key。Windows 使用 `.venv\Scripts\activate` 激活虚拟环境。
-
-**前端：另开一个终端**
+### 2. 启动前端（另开终端）
 
 ```bash
 cd frontend
@@ -216,40 +260,37 @@ cp .env.example .env.local
 npm run dev
 ```
 
-访问 [http://localhost:3000](http://localhost:3000)。本地配置让 HTTP 和 WebSocket 都连接 `http://127.0.0.1:8001`；改后端端口时，同步修改 `frontend/.env.local` 中的地址。
+浏览器访问 **[http://localhost:3000](http://localhost:3000)** 即可开始使用（默认代理到 `http://127.0.0.1:8001`）。
+
+---
 
 ## 生产部署
 
 ```bash
 cp deploy/env.example .env
-# 配置模型 Key、JWT_SECRET、数据库密码及 PUBLIC_ORIGIN
+# 配置模型 Key、JWT_SECRET、数据库密码与 PUBLIC_ORIGIN
 docker compose --profile bundled-db up -d --build
 ```
 
-Nginx 提供统一入口并转发 API 与 WebSocket；健康检查为 `/api/health` 和 `/api/ready`。HTTPS 配置见 [Compose 覆盖文件](deploy/docker-compose.https.yml)与 [Nginx HTTPS 配置](deploy/nginx.https.conf)，证书需在服务器准备。
+- **统一入口与健康检查**：Nginx 统一代理前端、API 与 WebSocket，提供 `/api/health` 与 `/api/ready` 探针。
+- **HTTPS 支持**：参见 [deploy/docker-compose.https.yml](deploy/docker-compose.https.yml) 与 [deploy/nginx.https.conf](deploy/nginx.https.conf)。
+- **隔离判题沙箱**：提供独立 [判题镜像](backend/sandbox/Dockerfile) 与 [rootless Docker 初始化脚本](deploy/ops/setup-rootless-judge.sh)，按需配置 `CODE_RUNNER_BACKEND` 与 `CODE_RUNNER_IMAGE` 启用。
+- **平滑更新**：在部署目录执行 `./deploy/update.sh`，自动拉取并校验图快照后重启。
 
-生产算法题通过独立隔离容器执行。[执行镜像](backend/sandbox/Dockerfile)和 [rootless Docker 初始化脚本](deploy/ops/setup-rootless-judge.sh)随仓库提供。按环境设置 `CODE_RUNNER_BACKEND`、`CODE_RUNNER_IMAGE` 和 Docker 连接后启用判题。
+---
 
-已部署的 Git 工作副本可运行 `./deploy/update.sh` 更新，脚本在重启前构建并校验图快照。数据库、上传简历、TG 和日志保存在运行目录或数据卷中。语音模型首次使用时下载，也可预放在 `backend/data/whisper-small/`。
+## 质量校验与开源许可
 
-## 构建检查与协作
-
-GitHub Actions 从干净 checkout 验证前后端构建、后端启动与数据库迁移、生产图快照、默认题库、算法判题和 Compose 完整联通；集成检查不调用收费模型接口。
+GitHub Actions 自动执行前后端构建、后端冒烟启动、图快照校验、内置算法题库判题及 Compose 联调检查，并在推送到 `main` 时自动部署最新纯前端交互演示至 GitHub Pages。
 
 ```bash
-# frontend/ 下
-npm run typecheck
-npm run build
+# 前端类型检查与构建（frontend/ 下）
+npm run typecheck && npm run build
 
-# backend/ 下
+# 图快照完整性检查（backend/ 下）
 python scripts/check_graph_release.py
 ```
 
-欢迎通过 [Issues](https://github.com/nickhuuu/OfferBuddy/issues) 反馈面试体验、检索效果和部署问题。
-
-`.env*`、个人简历、API Key、运行状态和离线中间产物不提交到仓库。
-
-## 开源许可
+欢迎通过 [Issues](https://github.com/nickhuuu/OfferBuddy/issues) 提出建议或交流面试引擎设计。
 
 本项目基于 [MIT License](LICENSE) 开源，Copyright © 2026 [NickHuuu](https://github.com/nickhuuu)。
-

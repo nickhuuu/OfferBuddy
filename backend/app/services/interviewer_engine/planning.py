@@ -244,6 +244,92 @@ class PlanningMixin:
                     out.append(cand)
         return out[:project_n]
 
+    def _compute_adaptive_rounds(
+        self, state: InterviewState, mode: str, interview_type: str
+    ) -> tuple[int, int, str]:
+        """根据简历项目数量、复杂工程技术关键词与真实业务场景命中度动态规划题量与深挖深度。"""
+        import re
+
+        profile = state.profile or {}
+        projects = [p for p in (profile.get("projects") or []) if isinstance(p, dict)]
+        project_count = len(projects)
+
+        blob_parts: list[str] = []
+        for p in projects:
+            blob_parts.extend(
+                str(p.get(k) or "")
+                for k in ("name", "role", "tech_stack", "summary", "description", "highlights", "challenges")
+            )
+        skills = profile.get("skills") or []
+        if isinstance(skills, list):
+            blob_parts.extend(str(s) for s in skills)
+        elif isinstance(skills, str):
+            blob_parts.append(skills)
+        if state.resume_raw:
+            blob_parts.append(state.resume_raw[:4000])
+        text_lower = " ".join(blob_parts).casefold()
+
+        complex_keywords = [
+            ("高并发", ("高并发", "秒杀", "限流", "削峰", "熔断", "降级")),
+            ("分布式架构", ("分布式", "一致性", "raft", "paxos", "分布式锁", "分布式事务", "seata", "tcc")),
+            ("微服务与消息", ("微服务", "kafka", "rocketmq", "rabbitmq", "消息队列", "rpc", "grpc", "注册中心")),
+            ("缓存与存储调优", ("redis", "分库分表", "mvcc", "索引优化", "慢sql", "主从", "哨兵", "集群")),
+            ("云原生与底盘", ("k8s", "kubernetes", "docker", "istio", "服务网格", "高可用", "容灾", "压测")),
+            ("AI / Agent 工程", ("rag", "graphrag", "agent", "multi-agent", "大模型", "llm", "微调", "向量数据库", "推理优化")),
+            ("系统性能与内核", ("jvm", "gc调优", "oom", "内存泄漏", "并发编程", "线程池", "aqs", "ebpf", "内核")),
+        ]
+        matched_tags: list[str] = []
+        for label, words in complex_keywords:
+            if any(w in text_lower for w in words):
+                matched_tags.append(label)
+
+        has_metrics = bool(
+            re.search(r"(\d+\s*(qps|tps|ms|%|w|万|亿|倍|核|gb|mb))|(提升|降低|优化|吞吐|延迟|并发)\s*\d+", text_lower)
+        )
+        scene_hits = len(state.project_chains or [])
+
+        score = 0
+        if project_count >= 3:
+            score += 3
+        elif project_count == 2:
+            score += 2
+        elif project_count == 1:
+            score += 1
+
+        if len(matched_tags) >= 4:
+            score += 3
+        elif len(matched_tags) >= 2:
+            score += 2
+        elif len(matched_tags) == 1:
+            score += 1
+
+        if has_metrics:
+            score += 1
+        if scene_hits >= 2:
+            score += 1
+
+        if mode == "full":
+            rounds = _clamp(6 + score, 6, 12)
+        elif interview_type == "hr":
+            rounds = _clamp(5 + min(2, project_count), 5, 8)
+        else:
+            rounds = _clamp(6 + min(4, score), 6, 10)
+
+        max_followups_project = 3 if (len(matched_tags) >= 3 or (project_count >= 2 and has_metrics)) else 2
+
+        tag_preview = "、".join(matched_tags[:3])
+        if project_count > 0 and tag_preview:
+            reason = (
+                f"检测到简历含 {project_count} 个项目及「{tag_preview}」等复杂技术，"
+                f"已自适应规划 {rounds} 轮"
+                + ("并强化项目深挖" if max_followups_project > 2 else "")
+            )
+        elif project_count > 0:
+            reason = f"检测到简历含 {project_count} 个项目，已自适应规划 {rounds} 轮均衡考察"
+        else:
+            reason = f"已结合岗位与简历背景自适应规划 {rounds} 轮考察"
+        return rounds, max_followups_project, reason
+
     def _plan_counts(
         self, state: InterviewState, mode: str, interview_type: str
     ) -> tuple[int, int, int]:

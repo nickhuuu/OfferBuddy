@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 
 import { interviewWsUrl } from "@/lib/ws";
+import { DEMO_MODE } from "@/lib/demo";
 
 export type WsSnapshot = {
   session_id: number;
@@ -194,6 +195,7 @@ export function useInterviewWebSocket(sessionId: string, handlers: WsHandlers, e
   );
 
   useEffect(() => {
+    if (DEMO_MODE) return;
     if (enabled) connect();
     return () => disconnect();
   }, [enabled, connect, disconnect]);
