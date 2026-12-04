@@ -32,7 +32,7 @@
   <img src="https://img.shields.io/badge/Multi--Agent%20%2B%20GraphRAG%20%2B%20MCP-4F46E5" alt="Multi-Agent + GraphRAG + MCP">
 </p>
 
-> **🌐 在线功能预览**：点击访问 **[https://nickhuuu.github.io/OfferBuddy/](https://nickhuuu.github.io/OfferBuddy/)**（当前仅展示前端交互，后端算力服务未开启；完整版部署请见下方「快速开始」）。
+> **🌐 在线功能预览**：点击访问 **[https://nickhuuu.github.io/OfferBuddy/](https://nickhuuu.github.io/OfferBuddy/)**（当前仅展示前端交互，后端算力服务未开启；完整版部署请见下方「快速开始」；⚠️预览效果不代表最终品质⚠️）。
 
 <br />
 
