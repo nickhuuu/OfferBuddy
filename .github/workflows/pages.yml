@@ -35,6 +35,8 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: "/OfferBuddy"
         run: |
           npm run build
+          rm -rf out/guide
+          cp -r ../assets/guide out/guide
           touch out/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
