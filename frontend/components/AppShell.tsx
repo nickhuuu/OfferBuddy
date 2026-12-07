@@ -12,7 +12,7 @@ import { FeedbackProvider, useFeedback } from "@/components/FeedbackProvider";
 import { ToastProvider } from "@/components/Toast";
 import { IconChart, IconChat, IconHistory, IconMic, IconReport, IconSliders, IconTarget, IconUpload, IconWaveform, Logo } from "@/components/ui";
 import { ApiError, api, clearToken, getToken } from "@/lib/api";
-import { DEMO_MODE } from "@/lib/demo";
+import { DEMO_MODE, withBase } from "@/lib/demo";
 import { loadRememberedLogin } from "@/lib/auth-storage";
 import s from "./Workspace.module.css";
 
@@ -136,6 +136,15 @@ function DemoBanner({ onOpenNotice }: { onOpenNotice: () => void }) {
               </Link>
             );
           })}
+          <a
+            href={withBase("/guide/")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-md border border-fuchsia-300/80 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-2.5 py-1 text-[11.5px] font-bold text-white shadow-xs transition hover:brightness-110"
+          >
+            <span aria-hidden="true" className="text-amber-200">★</span>
+            如何写到简历
+          </a>
         </div>
       </div>
     </div>
