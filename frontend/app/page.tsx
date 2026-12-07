@@ -552,6 +552,18 @@ export default function Home() {
                     浏览全部界面
                   </a>
                 )}
+                {DEMO_MODE ? (
+                  <a
+                    href={withBase("/guide/")}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-fuchsia-300/70 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-5 text-[14.5px] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:brightness-110"
+                  >
+                    <span aria-hidden="true" className="text-amber-200">★</span>
+                    <span>如何写到简历</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
               </div>
               {feishuOn && (
                 <button type="button" className={s.feishuLink} onClick={onFeishuClick}>
