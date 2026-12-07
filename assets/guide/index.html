@@ -49,7 +49,7 @@
     button { font: inherit; }
 
     .container {
-      width: min(1240px, calc(100% - 32px));
+      width: min(1100px, calc(100% - 32px));
       margin-inline: auto;
     }
 
@@ -1201,6 +1201,472 @@
       .modal-body,
       .modal-footer { padding-inline: 16px; }
     }
+
+    /* ---------- Bottom-Right Pixel Code Agent Floating Promo ---------- */
+    .ca-float {
+      position: fixed;
+      right: 14px;
+      bottom: 18px;
+      z-index: 65;
+      width: 182px;
+      user-select: none;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+    }
+
+    .ca-close-btn {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      z-index: 6;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 2px solid #09090b;
+      border-radius: 5px;
+      background: #ffffff;
+      color: #09090b;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 #09090b;
+      transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .ca-close-btn:hover {
+      background: #ff2a85;
+      color: #ffffff;
+      transform: translate(-1px, -1px);
+    }
+
+    .ca-card-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: caCardTap 4.4s ease-in-out infinite;
+    }
+
+    .ca-card-link:hover {
+      animation-play-state: paused;
+      transform: translate(-2px, -4px);
+    }
+
+    .ca-card-link:active {
+      transform: translate(3px, 3px) !important;
+    }
+
+    /* Floating hover tooltip */
+    .ca-hover-tip {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      transform: translateY(6px);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border: 2px solid #09090b;
+      border-radius: 6px;
+      background: #09090b;
+      color: #fde047;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 3px 3px 0 #7c3aed;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .ca-card-link:hover .ca-hover-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tier 1: Pixel CRT Computer Monitor */
+    .ca-monitor-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ca-monitor {
+      position: relative;
+      width: 100%;
+      padding: 7px 7px 8px;
+      border: 2.5px solid #09090b;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #27273f 0%, #161626 100%);
+      box-shadow:
+        4px 4px 0 #09090b,
+        0 0 22px rgba(0, 240, 255, 0.28),
+        0 0 34px rgba(124, 58, 237, 0.22);
+      transition: box-shadow 180ms ease;
+    }
+
+    .ca-card-link:hover .ca-monitor {
+      box-shadow:
+        5px 5px 0 #09090b,
+        0 0 26px rgba(0, 240, 255, 0.52),
+        0 0 42px rgba(255, 42, 133, 0.3);
+    }
+
+    .ca-card-link:active .ca-monitor {
+      box-shadow: 1px 1px 0 #09090b;
+    }
+
+    .ca-bezel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      padding-inline: 2px;
+    }
+
+    .ca-bezel-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .ca-bezel-dots i {
+      width: 5px;
+      height: 5px;
+      display: block;
+      border-radius: 1px;
+    }
+
+    .ca-bezel-dots i:nth-child(1) { background: #ff2a85; box-shadow: 0 0 5px #ff2a85; }
+    .ca-bezel-dots i:nth-child(2) { background: #fde047; box-shadow: 0 0 5px #fde047; }
+    .ca-bezel-dots i:nth-child(3) { background: #4ade80; box-shadow: 0 0 5px #4ade80; }
+
+    .ca-bezel-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+    }
+
+    .ca-screen {
+      position: relative;
+      height: 102px;
+      overflow: hidden;
+      border: 2px solid #09090b;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 240, 255, 0.06) 0px,
+          rgba(0, 240, 255, 0.06) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(139, 92, 246, 0.05) 0px,
+          rgba(139, 92, 246, 0.05) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 26% 24%, rgba(34, 211, 238, 0.24), transparent 54%),
+        radial-gradient(circle at 74% 78%, rgba(244, 114, 182, 0.24), transparent 56%),
+        radial-gradient(circle at 52% 50%, rgba(99, 102, 241, 0.16), transparent 64%),
+        linear-gradient(155deg, #060919 0%, #0d102b 52%, #180b2a 100%);
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* True 16-bit 3D Pixel-Art SVG Stage */
+    .ca-pixel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .ca-pix-coder {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caPopC 4.4s cubic-bezier(0.22, 1.35, 0.36, 1) infinite;
+    }
+
+    .ca-pix-agent {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caPopA 4.4s cubic-bezier(0.22, 1.35, 0.36, 1) infinite;
+    }
+
+    .ca-pix-blink {
+      animation: caBlink 0.9s steps(2, start) infinite;
+    }
+
+    .ca-pix-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caSparkle 2s steps(2, start) infinite;
+    }
+
+    .ca-pix-spark-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caSparkle 2s steps(2, start) 1s infinite;
+    }
+
+    /* Monitor stand */
+    .ca-stand-neck {
+      width: 28px;
+      height: 7px;
+      background: linear-gradient(90deg, #1e1b4b 0%, #334155 50%, #1e1b4b 100%);
+      border-inline: 2.5px solid #09090b;
+    }
+
+    .ca-stand-base {
+      width: 84px;
+      height: 8px;
+      border: 2.5px solid #09090b;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+      box-shadow: 3px 3px 0 #09090b;
+    }
+
+    /* Animated Pixel Mouse Cursor + Click Ripple */
+    .ca-cursor {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 24px;
+      height: 24px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(2px 2px 0 rgba(9, 9, 11, 0.85));
+      animation: caCursorClick 4.4s ease-in-out infinite;
+    }
+
+    .ca-click-ring {
+      position: absolute;
+      left: 58%;
+      top: 52%;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #00f0ff;
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: caAutoRipple 4.4s ease-out infinite;
+    }
+
+    /* Real-click pixel burst ring */
+    .ca-burst-ring {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #fde047;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 8;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: caBurstOut 480ms ease-out forwards;
+    }
+
+    /* Tier 2: White-background, Black-text, Crisp Border Box */
+    .ca-title-box {
+      position: relative;
+      padding: 8px 12px;
+      border: 2.5px solid #09090b;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #09090b;
+      text-align: center;
+      font-family: var(--font-mono), "Inter", sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      box-shadow: 4px 4px 0 #09090b;
+      transition: box-shadow 140ms ease, background-color 140ms ease;
+    }
+
+    .ca-title-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.02em;
+    }
+
+    .ca-title-box::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      width: 5px;
+      height: 18px;
+      transform: translateY(-50%);
+      border-radius: 1px;
+      background: linear-gradient(180deg, #00f0ff 0%, #7c3aed 100%);
+    }
+
+    .ca-card-link:active .ca-title-box {
+      box-shadow: 1px 1px 0 #09090b;
+    }
+
+    /* Tier 3: Bottom Pixel-Font "新作上线！" Box (3D arcade gradient) */
+    .ca-new-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border: 2.5px solid #09090b;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(135deg, #0b0d21 0%, #24124a 52%, #3b0d3f 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+        4px 4px 0 #7c3aed,
+        0 0 20px rgba(244, 114, 182, 0.32);
+      overflow: hidden;
+    }
+
+    .ca-new-arrow {
+      font-size: 11px;
+      color: #22d3ee;
+      text-shadow: 1.5px 1.5px 0 #1d4ed8, 0 0 8px #22d3ee;
+      animation: caBlink 0.9s steps(2, start) infinite;
+    }
+
+    .ca-new-pixel-text {
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #fefce8 0%, #fde047 45%, #fb923c 82%, #f472b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(1.5px 1.5px 0 #7e22ce) drop-shadow(0 0 8px rgba(250, 204, 21, 0.65));
+      -webkit-mask-image: radial-gradient(circle, #000000 62%, rgba(0, 0, 0, 0.25) 82%);
+      mask-image: radial-gradient(circle, #000000 62%, rgba(0, 0, 0, 0.25) 82%);
+      -webkit-mask-size: 3px 3px;
+      mask-size: 3px 3px;
+    }
+
+    /* Minimized mini dock button */
+    .ca-mini-dock {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 2.5px solid #09090b;
+      border-radius: 9px;
+      background: #09090b;
+      color: #fde047;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 3.5px 3.5px 0 #7c3aed, 0 0 18px rgba(0, 240, 255, 0.35);
+      transition: transform 140ms ease;
+    }
+
+    .ca-mini-dock:hover {
+      transform: translate(-1px, -2px);
+    }
+
+    .ca-float.collapsed {
+      width: auto;
+    }
+
+    .ca-float.collapsed .ca-card-link,
+    .ca-float.collapsed .ca-close-btn {
+      display: none;
+    }
+
+    .ca-float.collapsed .ca-mini-dock {
+      display: inline-flex;
+    }
+
+    @keyframes caPopC {
+      0%, 6% { opacity: 0; transform: translateY(10px) scale(0.35); }
+      15% { opacity: 1; transform: translateY(-3px) scale(1.14); }
+      21%, 84% { opacity: 1; transform: translateY(0) scale(1); }
+      92%, 100% { opacity: 0; transform: translateY(-4px) scale(0.82); }
+    }
+
+    @keyframes caPopA {
+      0%, 20% { opacity: 0; transform: translateY(10px) scale(0.35); }
+      31% { opacity: 1; transform: translateY(-3px) scale(1.14); }
+      38%, 84% { opacity: 1; transform: translateY(0) scale(1); }
+      92%, 100% { opacity: 0; transform: translateY(-4px) scale(0.82); }
+    }
+
+    @keyframes caCursorClick {
+      0%, 44% { opacity: 0; transform: translate(26px, 28px) scale(1); }
+      54% { opacity: 1; transform: translate(-8px, -22px) scale(1); }
+      60% { opacity: 1; transform: translate(-8px, -22px) scale(0.82); }
+      65% { opacity: 1; transform: translate(-8px, -22px) scale(1.04); }
+      78% { opacity: 1; transform: translate(-8px, -22px) scale(1); }
+      88%, 100% { opacity: 0; transform: translate(16px, 18px) scale(0.9); }
+    }
+
+    @keyframes caAutoRipple {
+      0%, 58% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      61% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      74% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+    }
+
+    @keyframes caCardTap {
+      0%, 57%, 66%, 100% { transform: translate(0, 0); }
+      61% { transform: translate(2px, 2px); }
+    }
+
+    @keyframes caBurstOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
+    }
+
+    @keyframes caBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes caSparkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.7); }
+    }
+
+    @media (max-width: 640px) {
+      .ca-float {
+        right: 12px;
+        bottom: 12px;
+        width: 136px;
+      }
+      .ca-screen { height: 76px; }
+      .ca-title-box { font-size: 13px; padding: 5px 8px; }
+      .ca-new-pixel-text { font-size: 12.5px; }
+    }
   </style>
 </head>
 <body>
@@ -1488,6 +1954,184 @@
     </div>
   </div>
 
+  <!-- Bottom-Right Pixel Coder Agent Floating Promo -->
+  <aside class="ca-float" id="ca-float" aria-label="同作者新作 ORION Coder · Coder Agent 入口">
+    <button type="button" class="ca-close-btn" id="ca-close-btn" title="收起新作入口" aria-label="收起新作入口">×</button>
+
+    <a
+      class="ca-card-link"
+      id="ca-card-link"
+      href="https://nickhuuu.github.io/PyHarness-Code-Studio/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      <span class="ca-hover-tip">&gt; 点击体验 ORION Coder ↗</span>
+
+      <div class="ca-monitor-wrap">
+        <div class="ca-monitor">
+          <div class="ca-bezel-top">
+            <span class="ca-bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ca-bezel-tag">ORION // CRT</span>
+          </div>
+
+          <div class="ca-screen">
+            <svg class="ca-pixel-svg" viewBox="0 0 76 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <!-- Rich 3D Arcade Gradient for "Coder" (Ice -> Cyan -> Electric Blue -> Neon Violet) -->
+                <linearGradient id="ca-grad-coder" x1="0%" y1="0%" x2="18%" y2="100%" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#f0f9ff" />
+                  <stop offset="28%" stop-color="#22d3ee" />
+                  <stop offset="68%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#818cf8" />
+                </linearGradient>
+
+                <!-- Rich 3D Arcade Gradient for "Agent" (Cream -> Gold -> Sunset Orange -> Neon Pink) -->
+                <linearGradient id="ca-grad-agent" x1="0%" y1="0%" x2="18%" y2="100%" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#fefce8" />
+                  <stop offset="30%" stop-color="#facc15" />
+                  <stop offset="68%" stop-color="#fb923c" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+
+                <!-- Pixel-Grid Geometry: "Coder" (x=6..48, y=5..17) -->
+                <g id="ca-geom-coder">
+                  <!-- Big C (9x13) -->
+                  <rect x="8" y="5" width="5" height="2" />
+                  <rect x="7" y="6" width="2" height="2" />
+                  <rect x="12" y="6" width="2" height="2" />
+                  <rect x="6" y="7" width="2" height="9" />
+                  <rect x="7" y="15" width="2" height="2" />
+                  <rect x="12" y="15" width="2" height="2" />
+                  <rect x="8" y="16" width="5" height="2" />
+                  <!-- o (7x9) -->
+                  <rect x="17" y="9" width="5" height="2" />
+                  <rect x="16" y="10" width="2" height="7" />
+                  <rect x="21" y="10" width="2" height="7" />
+                  <rect x="17" y="16" width="5" height="2" />
+                  <!-- d (7x12) -->
+                  <rect x="29" y="6" width="2" height="12" />
+                  <rect x="26" y="9" width="4" height="2" />
+                  <rect x="25" y="10" width="2" height="7" />
+                  <rect x="26" y="16" width="4" height="2" />
+                  <!-- e (7x9) -->
+                  <rect x="34" y="9" width="5" height="2" />
+                  <rect x="33" y="10" width="2" height="7" />
+                  <rect x="38" y="10" width="2" height="4" />
+                  <rect x="34" y="12" width="5" height="2" />
+                  <rect x="34" y="16" width="5" height="2" />
+                  <!-- r (6x9) -->
+                  <rect x="42" y="9" width="2" height="9" />
+                  <rect x="44" y="10" width="2" height="2" />
+                  <rect x="45" y="9" width="3" height="2" />
+                </g>
+
+                <!-- Pixel-Grid Geometry: "Agent" (x=22..67, y=21..36, tightly staggered!) -->
+                <g id="ca-geom-agent">
+                  <!-- Big A (9x13) -->
+                  <rect x="24" y="21" width="5" height="2" />
+                  <rect x="23" y="22" width="2" height="3" />
+                  <rect x="28" y="22" width="2" height="3" />
+                  <rect x="22" y="24" width="2" height="10" />
+                  <rect x="29" y="24" width="2" height="10" />
+                  <rect x="23" y="28" width="7" height="2" />
+                  <!-- g (7x12) -->
+                  <rect x="34" y="25" width="5" height="2" />
+                  <rect x="33" y="26" width="2" height="6" />
+                  <rect x="38" y="26" width="2" height="10" />
+                  <rect x="34" y="31" width="5" height="2" />
+                  <rect x="34" y="35" width="5" height="2" />
+                  <!-- e (7x9) -->
+                  <rect x="43" y="25" width="5" height="2" />
+                  <rect x="42" y="26" width="2" height="7" />
+                  <rect x="47" y="26" width="2" height="4" />
+                  <rect x="43" y="28" width="5" height="2" />
+                  <rect x="43" y="32" width="5" height="2" />
+                  <!-- n (7x9) -->
+                  <rect x="51" y="25" width="2" height="9" />
+                  <rect x="53" y="25" width="4" height="2" />
+                  <rect x="56" y="26" width="2" height="8" />
+                  <!-- t (7x11) -->
+                  <rect x="61" y="23" width="2" height="10" />
+                  <rect x="59" y="26" width="6" height="2" />
+                  <rect x="62" y="32" width="4" height="2" />
+                </g>
+              </defs>
+
+              <!-- Ambient decorative pixel blocks / arcade stars -->
+              <g class="ca-pix-spark" fill="#ff2a85">
+                <rect x="62" y="6" width="1" height="5" />
+                <rect x="60" y="8" width="5" height="1" />
+              </g>
+              <g class="ca-pix-spark-2" fill="#22d3ee">
+                <rect x="54" y="13" width="2" height="2" />
+                <rect x="68" y="15" width="1" height="1" fill="#fde047" />
+              </g>
+              <g fill="#4ade80" class="ca-pix-blink">
+                <rect x="6" y="31" width="2" height="2" />
+                <rect x="8" y="33" width="2" height="2" />
+                <rect x="6" y="35" width="2" height="2" />
+                <rect x="11" y="36" width="5" height="2" />
+              </g>
+
+              <!-- 3D Extruded Multi-Layer Pixel "Coder" -->
+              <g class="ca-pix-coder">
+                <use href="#ca-geom-coder" transform="translate(2.5,2.5)" fill="#312e81" />
+                <use href="#ca-geom-coder" transform="translate(1.5,1.5)" fill="#2563eb" />
+                <use href="#ca-geom-coder" transform="translate(0.7,0.7)" fill="#06b6d4" />
+                <use href="#ca-geom-coder" fill="url(#ca-grad-coder)" />
+                <!-- Top specular pixel glints -->
+                <rect x="8" y="5" width="4" height="1" fill="#ffffff" opacity="0.85" />
+                <rect x="17" y="9" width="3" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="29" y="6" width="2" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="34" y="9" width="3" height="1" fill="#ffffff" opacity="0.7" />
+              </g>
+
+              <!-- 3D Extruded Multi-Layer Pixel "Agent" -->
+              <g class="ca-pix-agent">
+                <use href="#ca-geom-agent" transform="translate(2.5,2.5)" fill="#581c87" />
+                <use href="#ca-geom-agent" transform="translate(1.5,1.5)" fill="#be185d" />
+                <use href="#ca-geom-agent" transform="translate(0.7,0.7)" fill="#ea580c" />
+                <use href="#ca-geom-agent" fill="url(#ca-grad-agent)" />
+                <!-- Top specular pixel glints -->
+                <rect x="24" y="21" width="4" height="1" fill="#ffffff" opacity="0.88" />
+                <rect x="34" y="25" width="3" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="43" y="25" width="3" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="61" y="23" width="2" height="1" fill="#ffffff" opacity="0.7" />
+              </g>
+            </svg>
+
+            <span class="ca-click-ring" aria-hidden="true"></span>
+          </div>
+
+          <!-- Animated Pixel Mouse Cursor -->
+          <svg class="ca-cursor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 1h2v2h2v2h2v2h2v2h2v2h2v2H9v3H7v-3H5v2H3v2H2V1z" fill="#09090b" />
+            <path d="M3 3h1v2h2v2h2v2h2v2h2v1H8v3H7v-3H5v2H4v1H3V3z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="ca-stand-neck" aria-hidden="true"></div>
+        <div class="ca-stand-base" aria-hidden="true"></div>
+      </div>
+
+      <!-- Tier 2: White-bg, Black-text, Crisp Outlined Box -->
+      <div class="ca-title-box">
+        Coder Agent
+        <span class="ca-title-sub">ORION Coder 工作台</span>
+      </div>
+
+      <!-- Tier 3: Bottom Pixel-Font "新作上线！" Box -->
+      <div class="ca-new-box">
+        <span class="ca-new-arrow" aria-hidden="true">▶</span>
+        <span class="ca-new-pixel-text">新作上线！</span>
+      </div>
+    </a>
+
+    <button type="button" class="ca-mini-dock" id="ca-mini-dock" aria-label="展开 Coder Agent 新作入口">
+      <span style="color:#22d3ee;">Coder</span>
+      <span>新作</span>
+    </button>
+  </aside>
+
   <div class="toast" id="ob-toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1693,6 +2337,35 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
       // Always open the developer note / Star appeal modal on every page load
       openModal();
+
+      // Pixel Code Agent Floating Widget Interactions (collapse + tactile click burst)
+      const caFloat = document.getElementById("ca-float");
+      const caCloseBtn = document.getElementById("ca-close-btn");
+      const caMiniDock = document.getElementById("ca-mini-dock");
+      const caCardLink = document.getElementById("ca-card-link");
+
+      if (caCloseBtn && caMiniDock && caFloat) {
+        caCloseBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          caFloat.classList.add("collapsed");
+        });
+        caMiniDock.addEventListener("click", () => {
+          caFloat.classList.remove("collapsed");
+        });
+      }
+
+      if (caCardLink) {
+        caCardLink.addEventListener("mousedown", (e) => {
+          const rect = caCardLink.getBoundingClientRect();
+          const ring = document.createElement("span");
+          ring.className = "ca-burst-ring";
+          ring.style.left = (e.clientX - rect.left) + "px";
+          ring.style.top = (e.clientY - rect.top) + "px";
+          caCardLink.appendChild(ring);
+          setTimeout(() => ring.remove(), 500);
+        });
+      }
     })();
   </script>
 </body>
