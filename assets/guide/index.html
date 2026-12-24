@@ -2868,6 +2868,75 @@
       text-overflow: ellipsis;
     }
 
+    .gm-secret-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 118px;
+      padding: 16px 14px;
+      overflow: hidden;
+      border: 2px dashed #475569;
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(15, 23, 42, 0.06) 0px,
+          rgba(15, 23, 42, 0.06) 10px,
+          rgba(148, 163, 184, 0.12) 10px,
+          rgba(148, 163, 184, 0.12) 20px
+        ),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      text-align: center;
+      user-select: none;
+    }
+
+    .gm-secret-blur {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      opacity: 0.22;
+      filter: blur(2.5px);
+      pointer-events: none;
+    }
+
+    .gm-secret-blur span {
+      display: block;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #94a3b8 0%, #38bdf8 60%, #fde047 100%);
+    }
+
+    .gm-secret-lock {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      background: rgba(254, 240, 138, 0.96);
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 850;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .gm-secret-sub {
+      position: relative;
+      z-index: 1;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     /* Post-download Share Guide Modal (#share-guide-modal) */
     .sg-backdrop {
       position: fixed;
@@ -4704,7 +4773,26 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
         const lv2Target = (MILESTONES.find((x) => x.stage === 2) || {}).target || 60;
         const lv4Target = (MILESTONES.find((x) => x.stage === 4) || {}).target || 150;
-        const teaserHtml = m.previewImage
+        const teaserHtml = m.stage >= 5
+          ? `
+            <div class="gm-teaser-box">
+              <div class="gm-teaser-head">
+                <span>后面还有“某大厂企业级 Agent”待解锁</span>
+                <span style="color:#dc2626;">${escapeHtml(m.stage === 8 ? "终极神秘大礼包" : "点亮 Star 加速解冻")}</span>
+              </div>
+              <div class="gm-secret-card" aria-label="未解锁内容已封禁遮挡">
+                <div class="gm-secret-blur" aria-hidden="true">
+                  <span style="width:72%;"></span>
+                  <span style="width:94%;"></span>
+                  <span style="width:58%;"></span>
+                  <span style="width:84%;"></span>
+                </div>
+                <span class="gm-secret-lock">🔒 禁 · 尚未解锁</span>
+                <span class="gm-secret-sub">点亮足够 Star 后自动解冻预览与下载</span>
+              </div>
+            </div>
+          `
+          : m.previewImage
           ? `
             <div class="gm-teaser-box">
               <div class="gm-teaser-head">
