@@ -2931,6 +2931,19 @@
       font-weight: 750;
     }
 
+    .sg-reason {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border: 2px solid #ef4444;
+      border-radius: 8px;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.45;
+    }
+
     .sg-steps {
       margin: 0 0 12px;
       padding-left: 0;
@@ -2971,6 +2984,27 @@
 
     .sg-cta:hover { background: #1d4ed8; }
     .sg-cta:active { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+
+    .sg-dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 9px;
+      padding: 10px 16px;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      background: #4ade80;
+      color: #052e16;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0f172a;
+      transition: transform 100ms ease, background 120ms ease;
+    }
+
+    .sg-dl-btn:hover { background: #86efac; }
+    .sg-dl-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
 
     /* Fullscreen Lightbox for PDF Preview Zoom */
     .img-lightbox {
@@ -3986,18 +4020,20 @@
   <div class="sg-backdrop" id="share-guide-modal" role="dialog" aria-modal="true" aria-labelledby="share-guide-title">
     <div class="sg-window">
       <div class="sg-head">
-        <h2 class="sg-title" id="share-guide-title">🎉 下载已开始 · 欢迎顺手分享</h2>
+        <h2 class="sg-title" id="share-guide-title">👏 欢迎顺手分享 · 加速解锁</h2>
         <button type="button" class="gm-close" id="share-guide-close" aria-label="关闭分享提示">×</button>
       </div>
       <div class="sg-body">
         <p class="sg-highlight">👏欢迎分享，某大厂企业级agent项目即将上线！点亮足够star解锁！</p>
+        <div class="sg-reason">🔥 分享是为了加速「某大厂企业级 Agent」的解冻速度，加快大家的解锁与领取！</div>
         <ul class="sg-steps">
-          <li>1️⃣ 点击下方按钮直达「复制分享文案」，按平台（小红书 / 抖音评论区 / 群聊）一键复制；</li>
+          <li>1️⃣ 点击下方「去复制分享文案」，按平台（小红书 / 抖音评论区 / 群聊）一键复制；</li>
           <li>2️⃣ 粘贴发帖或转发给正在找工作的同学即可，<strong>全程只需 10 秒</strong>；</li>
-          <li>3️⃣ 不想分享也没关系，点右上角 <strong>×</strong> 关掉就行，<strong>不影响本次资料下载</strong>。</li>
+          <li>3️⃣ 完成后点击下方 <strong>「已分享，立即下载」</strong> 开始下载资料。</li>
         </ul>
         <p class="sg-safe">✓ 安心提示：文案已去掉外链防吞评，纯开源项目安利，对你个人账号没有任何影响。</p>
         <button type="button" class="sg-cta" id="share-guide-go-btn">📋 去复制分享文案</button>
+        <button type="button" class="sg-dl-btn" id="share-guide-dl-btn">⬇ 已分享，立即下载</button>
       </div>
     </div>
   </div>
@@ -4715,8 +4751,9 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           currentGiftMd = "";
           const downloadBtn = detailSlot.querySelector(".gm-btn-download");
           if (downloadBtn) {
-            downloadBtn.addEventListener("click", () => {
-              openShareGuideModal();
+            downloadBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              openShareGuideModal(m.file, m.fileName || "offerbuddy-gift");
             });
           }
         } else {
@@ -5138,17 +5175,37 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       }
 
       const shareGuideModal = document.getElementById("share-guide-modal");
-      function openShareGuideModal() {
+      let pendingDownload = null;
+      function openShareGuideModal(url, fileName) {
+        pendingDownload = url ? { url, fileName: fileName || "offerbuddy-gift" } : null;
         if (shareGuideModal) shareGuideModal.classList.add("open");
       }
       function closeShareGuideModal() {
         if (shareGuideModal) shareGuideModal.classList.remove("open");
+      }
+      function triggerPendingDownload() {
+        if (!pendingDownload || !pendingDownload.url) return;
+        const a = document.createElement("a");
+        a.href = pendingDownload.url;
+        a.download = pendingDownload.fileName;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        pendingDownload = null;
       }
       const shareGuideCloseBtn = document.getElementById("share-guide-close");
       if (shareGuideCloseBtn) shareGuideCloseBtn.addEventListener("click", closeShareGuideModal);
       if (shareGuideModal) {
         shareGuideModal.addEventListener("click", (e) => {
           if (e.target === shareGuideModal) closeShareGuideModal();
+        });
+      }
+      const shareGuideDlBtn = document.getElementById("share-guide-dl-btn");
+      if (shareGuideDlBtn) {
+        shareGuideDlBtn.addEventListener("click", () => {
+          closeShareGuideModal();
+          triggerPendingDownload();
         });
       }
       const shareGuideGoBtn = document.getElementById("share-guide-go-btn");
