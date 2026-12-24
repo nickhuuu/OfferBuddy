@@ -2868,6 +2868,110 @@
       text-overflow: ellipsis;
     }
 
+    /* Post-download Share Guide Modal (#share-guide-modal) */
+    .sg-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+    }
+
+    .sg-backdrop.open {
+      display: flex;
+      animation: fadeIn 140ms ease-out;
+    }
+
+    .sg-window {
+      width: min(460px, 100%);
+      overflow: hidden;
+      border: 2.5px solid #0f172a;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 22px 54px -12px rgba(15, 23, 42, 0.48), 5px 5px 0 #0f172a;
+    }
+
+    .sg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 12px 16px;
+      border-bottom: 2px solid #0f172a;
+      background: linear-gradient(90deg, #fef9c3 0%, #dbeafe 100%);
+    }
+
+    .sg-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 850;
+      color: #0f172a;
+    }
+
+    .sg-body {
+      padding: 16px 16px 18px;
+      color: #1e293b;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .sg-highlight {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .sg-steps {
+      margin: 0 0 12px;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .sg-safe {
+      margin: 0 0 16px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .sg-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0f172a;
+      transition: transform 100ms ease, background 120ms ease;
+    }
+
+    .sg-cta:hover { background: #1d4ed8; }
+    .sg-cta:active { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+
     /* Fullscreen Lightbox for PDF Preview Zoom */
     .img-lightbox {
       position: fixed;
@@ -3878,6 +3982,26 @@
     </div>
   </div>
 
+  <!-- Post-download Share Guide Modal -->
+  <div class="sg-backdrop" id="share-guide-modal" role="dialog" aria-modal="true" aria-labelledby="share-guide-title">
+    <div class="sg-window">
+      <div class="sg-head">
+        <h2 class="sg-title" id="share-guide-title">🎉 下载已开始 · 欢迎顺手分享</h2>
+        <button type="button" class="gm-close" id="share-guide-close" aria-label="关闭分享提示">×</button>
+      </div>
+      <div class="sg-body">
+        <p class="sg-highlight">👏欢迎分享，某大厂企业级agent项目即将上线！点亮足够star解锁！</p>
+        <ul class="sg-steps">
+          <li>1️⃣ 点击下方按钮直达「复制分享文案」，按平台（小红书 / 抖音评论区 / 群聊）一键复制；</li>
+          <li>2️⃣ 粘贴发帖或转发给正在找工作的同学即可，<strong>全程只需 10 秒</strong>；</li>
+          <li>3️⃣ 不想分享也没关系，点右上角 <strong>×</strong> 关掉就行，<strong>不影响本次资料下载</strong>。</li>
+        </ul>
+        <p class="sg-safe">✓ 安心提示：文案已去掉外链防吞评，纯开源项目安利，对你个人账号没有任何影响。</p>
+        <button type="button" class="sg-cta" id="share-guide-go-btn">📋 去复制分享文案</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Fullscreen PDF Preview Zoom Lightbox -->
   <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="资料预览放大">
     <div class="img-lightbox-inner">
@@ -4528,7 +4652,6 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         if (!m) return;
         selectedStage = m.stage;
         const isPdf = m.fileType === "pdf";
-        const previewSrc = isPdf ? m.previewFile : m.file;
 
         if (currentStars === null) {
           detailSlot.innerHTML = `
@@ -4585,11 +4708,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
                 <a class="gm-btn-download" href="${m.file}" download="${escapeHtml(m.fileName || "offerbuddy-gift")}">
                   ⬇ 立即下载${isPdf ? " PDF" : " Markdown"}
                 </a>
-                ${isPdf ? `<a class="gm-btn-secondary" href="${m.file}" target="_blank" rel="noreferrer">在线打开 PDF</a>` : ""}
-                ${previewSrc ? `<button type="button" class="gm-btn-secondary" id="gm-toggle-preview">在线预览</button>` : ""}
-                ${previewSrc ? `<button type="button" class="gm-btn-secondary" id="gm-copy-md">复制全文</button>` : ""}
               </div>
-              <div id="gm-preview-slot"></div>
               ${teaserHtml}
             </div>
           `;
@@ -4597,43 +4716,8 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           const downloadBtn = detailSlot.querySelector(".gm-btn-download");
           if (downloadBtn) {
             downloadBtn.addEventListener("click", () => {
-              showToast("👏欢迎分享，某大厂企业级agent项目即将上线！点亮足够star解锁！", 4200);
+              openShareGuideModal();
             });
-          }
-          if (previewSrc) {
-            const pSlot = document.getElementById("gm-preview-slot");
-            const pBtn = document.getElementById("gm-toggle-preview");
-            const cBtn = document.getElementById("gm-copy-md");
-            const loadMd = async () => {
-              if (currentGiftMd) return currentGiftMd;
-              const res = await fetch(previewSrc);
-              if (!res.ok) throw new Error("load");
-              currentGiftMd = await res.text();
-              return currentGiftMd;
-            };
-            if (pBtn && pSlot) {
-              pBtn.addEventListener("click", async () => {
-                if (pSlot.innerHTML) { pSlot.innerHTML = ""; pBtn.textContent = "在线预览"; return; }
-                pSlot.innerHTML = `<div class="gm-preview">加载中…</div>`;
-                pBtn.textContent = "收起预览";
-                try {
-                  const md = await loadMd();
-                  pSlot.innerHTML = `<div class="gm-preview">${renderSimpleMarkdown(md)}</div>`;
-                } catch (_) {
-                  pSlot.innerHTML = `<div class="gm-preview">请点击上方「立即下载」查看。</div>`;
-                }
-              });
-            }
-            if (cBtn) {
-              cBtn.addEventListener("click", async function () {
-                try {
-                  const md = await loadMd();
-                  copyText(md, this, "✓ 已复制全文");
-                } catch (_) {
-                  showToast("请点击下载查看");
-                }
-              });
-            }
           }
         } else {
           const tier = m.giftTier || (m.stage === 5 ? "small" : m.stage === 8 ? "mega" : "");
@@ -5053,9 +5137,38 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         });
       }
 
+      const shareGuideModal = document.getElementById("share-guide-modal");
+      function openShareGuideModal() {
+        if (shareGuideModal) shareGuideModal.classList.add("open");
+      }
+      function closeShareGuideModal() {
+        if (shareGuideModal) shareGuideModal.classList.remove("open");
+      }
+      const shareGuideCloseBtn = document.getElementById("share-guide-close");
+      if (shareGuideCloseBtn) shareGuideCloseBtn.addEventListener("click", closeShareGuideModal);
+      if (shareGuideModal) {
+        shareGuideModal.addEventListener("click", (e) => {
+          if (e.target === shareGuideModal) closeShareGuideModal();
+        });
+      }
+      const shareGuideGoBtn = document.getElementById("share-guide-go-btn");
+      if (shareGuideGoBtn) {
+        shareGuideGoBtn.addEventListener("click", () => {
+          closeShareGuideModal();
+          closeGiftModal();
+          if (modal && modal.classList.contains("open")) closeModal();
+          if (shareBoostSection) {
+            shareBoostSection.scrollIntoView({ behavior: "smooth", block: "center" });
+            shareBoostSection.classList.add("share-highlight");
+            setTimeout(() => shareBoostSection.classList.remove("share-highlight"), 1800);
+          }
+        });
+      }
+
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (imgLightbox && imgLightbox.classList.contains("open")) closeZoom();
+          else if (shareGuideModal && shareGuideModal.classList.contains("open")) closeShareGuideModal();
           else if (giftModal.classList.contains("open")) closeGiftModal();
           else if (modal.classList.contains("open")) closeModal();
         }
