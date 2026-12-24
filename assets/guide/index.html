@@ -1730,6 +1730,9 @@
       opacity: 0;
       pointer-events: none;
       padding: 10px 20px;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      line-height: 1.45;
       border-radius: 999px;
       background: #0f172a;
       color: #ffffff;
@@ -3819,7 +3822,7 @@
               <div class="modal-slim-dots" id="modal-slim-dots"></div>
             </div>
             <div class="modal-slim-foot">
-              <span id="modal-slim-status">4 份实用求职资料已就绪</span>
+              <span id="modal-slim-status">5 份实用求职资料已就绪</span>
               <span id="modal-slim-next">转发分享可加快解锁</span>
             </div>
           </div>
@@ -4188,11 +4191,11 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       // Toast + Clipboard helper
       let toastTimer = null;
       const toastEl = document.getElementById("ob-toast");
-      function showToast(msg) {
+      function showToast(msg, duration = 2200) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), duration);
       }
 
       async function copyText(text, btn, msg) {
@@ -4260,9 +4263,9 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           ready: true, active: true, sizeLabel: "2.6 MB PDF",
         },
         {
-          stage: 5, code: "LV.5", target: 258, giftTier: "small", title: "OfferBuddy 全链路架构深挖 50 问 & 面试官连环拷打逐字稿", short: "本项目拷打50问", tag: "小礼包 · 定制秘籍",
+          stage: 5, code: "LV.5", target: 258, giftTier: "small", title: "OfferBuddy 全链路架构深挖 50 问 & 面试官连环拷打逐字稿", short: "本项目拷打50问", tag: "50 问 · PDF",
           desc: "专为把 OfferBuddy 写进简历的同学定制！围绕 Multi-Agent 状态机、GraphRAG 三图检索、Docker 判题沙箱、SSE/WS 断点恢复与 MCP 实战复盘，拆解 50 道面试官高频连环深挖题与高分逐字作答模板，阶段性小礼包福利。",
-          file: "./gifts/stage05-offerbuddy-deepdive-50.pdf", fileName: "OfferBuddy-LV5-全链路架构深挖50问与面试官连环拷打逐字稿.pdf", fileType: "pdf", ready: false, active: false, sizeLabel: "定制小礼包筹备中",
+          file: "./gifts/stage05-offerbuddy-deepdive-50.pdf", fileName: "OfferBuddy-LV5-全链路架构深挖50问与面试官连环拷打逐字稿.pdf", fileType: "pdf", ready: true, active: true, sizeLabel: "4.2 MB PDF",
         },
         {
           stage: 6, code: "LV.6", target: 320, title: "OfferBuddy 分岗位差异化二开方案 & 真实压测采数指南", short: "本项目二开方案", tag: "定制筹备中",
@@ -4591,6 +4594,12 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             </div>
           `;
           currentGiftMd = "";
+          const downloadBtn = detailSlot.querySelector(".gm-btn-download");
+          if (downloadBtn) {
+            downloadBtn.addEventListener("click", () => {
+              showToast("👏欢迎分享，某大厂企业级agent项目即将上线！点亮足够star解锁！", 4200);
+            });
+          }
           if (previewSrc) {
             const pSlot = document.getElementById("gm-preview-slot");
             const pBtn = document.getElementById("gm-toggle-preview");

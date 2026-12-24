@@ -2,8 +2,8 @@
   "repo": "nickhuuu/OfferBuddy",
   "repoUrl": "https://github.com/nickhuuu/OfferBuddy",
   "guideUrl": "https://nickhuuu.github.io/OfferBuddy/guide/",
-  "activeCount": 4,
-  "updatedAt": "2026-12-22",
+  "activeCount": 5,
+  "updatedAt": "2026-12-24",
   "milestones": [
     {
       "stage": 1,
@@ -74,14 +74,14 @@
       "giftTier": "small",
       "title": "OfferBuddy 全链路架构深挖 50 问 & 面试官连环拷打逐字稿",
       "short": "本项目拷打50问",
-      "tag": "小礼包 · 定制秘籍",
+      "tag": "50 问 · PDF",
       "desc": "专为把 OfferBuddy 写进简历的同学定制！围绕 Multi-Agent 状态机、GraphRAG 三图检索、Docker 判题沙箱、SSE/WS 断点恢复与 MCP 实战复盘，拆解 50 道面试官高频连环深挖题与高分逐字作答模板，阶段性小礼包福利。",
       "file": "./gifts/stage05-offerbuddy-deepdive-50.pdf",
       "fileName": "OfferBuddy-LV5-全链路架构深挖50问与面试官连环拷打逐字稿.pdf",
       "fileType": "pdf",
-      "ready": false,
-      "active": false,
-      "sizeLabel": "定制小礼包筹备中"
+      "ready": true,
+      "active": true,
+      "sizeLabel": "4.2 MB PDF"
     },
     {
       "stage": 6,
