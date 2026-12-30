@@ -1,3 +1,5 @@
+import { sampleReport } from "./demo-report";
+
 export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 export const DEMO_TOKEN = "demo.eyJzdWIiOiIxIn0.demo";
@@ -218,66 +220,6 @@ const DEMO_SESSION_3 = {
   },
 };
 
-const DEMO_REPORT = {
-  session_id: 2,
-  mode: "full",
-  type: "full",
-  report: {
-    dimension_scores: {
-      表达清晰度: 8.6,
-      技术深度: 8.5,
-      项目理解: 8.9,
-      边界思考: 7.8,
-      解决问题: 8.4,
-    },
-    summary:
-      "整体表现扎实：能够清晰拆解秒杀高并发核心链路，主动指出缓存与数据库之间的一致性风险，并给出本地消息表与幂等对账方案。建议进一步量化补偿并发防重与监控告警阈值。",
-    per_question: [
-      {
-        topic: "秒杀库存扣减与消息一致性",
-        question: DEMO_QUESTION,
-        score: 8.6,
-        my_answers: [
-          "我会引入本地消息表或事务消息，先把待投递事件持久化，消费端按业务订单号做幂等去重；同时起定时对账任务扫描超时未落库记录，核对订单真实状态后再决定重投还是回补 Redis 库存。",
-        ],
-        feedback:
-          "方案完整且具备工程落地性，准确覆盖了本地消息表、幂等消费与定时补偿。建议进一步说明高并发下的对账窗口与锁粒度。",
-        reference_answer:
-          "采用本地消息表 / RocketMQ 事务消息保证原子性，消费端通过唯一订单号实现幂等；兜底定时对账扫描超时事件，通过状态机 CAS 更新避免并发冲突，按订单与库存流水决定重投或回补，并接入死信告警。",
-        strengths: ["覆盖幂等与定时补偿闭环", "能结合真实业务异常窗口分析"],
-        weaknesses: ["可补充对账延迟监控与并发回补防重细节"],
-        original_company: "字节跳动",
-      },
-      {
-        topic: "对账补偿并发防重",
-        question: "如果定时补偿任务和正常消费者同时处理同一笔订单，如何避免重复扣减或错误回补？",
-        score: 8.1,
-        is_followup: true,
-        my_answers: ["通过数据库订单状态机 CAS 条件更新保证只有一个执行者推进终态，同时 Redis 回补脚本校验操作流水号。"],
-        feedback: "准确提出了状态机与流水防重思路，逻辑闭环清晰。",
-        reference_answer: "利用数据库状态机条件更新（WHERE status = PENDING）作为唯一仲裁点，配合幂等流水表确保回补与扣减只生效一次。",
-        strengths: ["明确了数据库终态仲裁原则"],
-        weaknesses: ["可补充事务超时后的锁释放策略"],
-        original_company: "字节跳动",
-      },
-      {
-        topic: "MySQL MVCC 与幻读防范",
-        question: "InnoDB 在 RR 隔离级别下是如何通过 MVCC 和临键锁解决幻读问题的？",
-        score: 8.7,
-        my_answers: ["快照读通过 ReadView + Undo Log 版本链读取历史快照；当前读通过 Next-Key Lock 锁住记录与间隙防止新记录插入。"],
-        feedback: "清晰区分了快照读与当前读的处理机制，回答准确有条理。",
-        reference_answer: "RR 隔离级别下，普通 SELECT 走 MVCC 复用首次 ReadView 避免不可重复读与快照幻读；锁定读（FOR UPDATE / UPDATE）通过记录锁 + 间隙锁（Next-Key Lock）阻塞范围插入。",
-        strengths: ["概念区分准确，表达精炼"],
-        weaknesses: ["可补充唯一索引等值查询锁退化的特例"],
-        original_company: "美团",
-      },
-    ],
-    strengths: ["项目架构脉络清晰，能结合真实业务量级做取舍", "技术原理掌握扎实，面对追问逻辑连贯"],
-    weaknesses: ["极端故障下的监控告警与限流降级细节可更量化"],
-    suggestions: ["用专项专场针对「分布式一致性与故障恢复」再做一轮深度追问演练"],
-  },
-};
-
 const DEMO_MINUTES_RECORDINGS = [
   {
     id: 101,
@@ -478,7 +420,7 @@ export async function demoApi<T>(path: string, options: RequestInit = {}): Promi
         { session_id: 10, started_at: "2026-11-18T10:00:00Z", overall: 6.9, dimension_scores: { 技术深度: 6.8, 项目理解: 7.2, 表达清晰度: 7.0, 边界思考: 6.4, 解决问题: 7.1 } },
         { session_id: 11, started_at: "2026-11-24T10:00:00Z", overall: 7.5, dimension_scores: { 技术深度: 7.6, 项目理解: 7.8, 表达清晰度: 7.5, 边界思考: 7.0, 解决问题: 7.6 } },
         { session_id: 12, started_at: "2026-11-30T10:00:00Z", overall: 8.1, dimension_scores: { 技术深度: 8.2, 项目理解: 8.4, 表达清晰度: 8.2, 边界思考: 7.5, 解决问题: 8.2 } },
-        { session_id: 2, started_at: nowIso, overall: 8.4, dimension_scores: DEMO_REPORT.report.dimension_scores },
+        { session_id: 2, started_at: nowIso, overall: 8.4, dimension_scores: sampleReport.report.dimension_scores },
       ],
     } as T;
   }
@@ -516,7 +458,7 @@ export async function demoApi<T>(path: string, options: RequestInit = {}): Promi
       finished: true,
     } as T;
   }
-  if (cleanPath.endsWith("/report")) return DEMO_REPORT as T;
+  if (cleanPath.endsWith("/report")) return sampleReport as T;
   if (cleanPath.endsWith("/trace")) {
     return { session_id: 2, events: [] } as T;
   }

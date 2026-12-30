@@ -10,6 +10,7 @@ import FeedbackModal from "@/components/FeedbackModal";
 import { Badge, Card, ErrorBanner, IconSparkles, btnCls } from "@/components/ui";
 import { reviewStoragePrefix, useReviewBook } from "@/components/useReviewBook";
 import { useToast } from "@/components/Toast";
+import { DEMO_MODE } from "@/lib/demo";
 import { makeCard } from "@/lib/spaced-review";
 import { API_BASE, ApiError, api, getToken } from "@/lib/api";
 import {
@@ -47,7 +48,7 @@ type ReportRes = {
 };
 
 const MODE_LABEL: Record<string, string> = {
-  full: "全流程混合面",
+  full: DEMO_MODE ? "Sample interview" : "全流程混合面",
   project: "项目深挖专场",
   ba_gu: "八股专场",
   hr: "HR 行为面专场",
@@ -133,7 +134,7 @@ function QuestionDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 print:hidden">
       <button
         type="button"
-        aria-label="关闭"
+        aria-label={DEMO_MODE ? "Close" : "关闭"}
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]"
         onClick={onClose}
       />
@@ -151,12 +152,12 @@ function QuestionDetailModal({
               <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">{q.topic}</h3>
               {q.is_followup ? (
                 <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
-                  追问
+                  {DEMO_MODE ? "Follow-up" : "追问"}
                 </span>
               ) : null}
               {q.original_company ? (
                 <span className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm">
-                  ★ {q.original_company} 原题
+                  {q.original_company}{!DEMO_MODE && " 原题"}
                 </span>
               ) : null}
             </div>
@@ -168,7 +169,7 @@ function QuestionDetailModal({
             type="button"
             onClick={onClose}
             className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
-            aria-label="关闭"
+            aria-label={DEMO_MODE ? "Close" : "关闭"}
           >
             ✕
           </button>
@@ -176,12 +177,12 @@ function QuestionDetailModal({
 
         <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5 text-sm">
           <div>
-            <div className="mb-1.5 text-xs font-medium text-slate-400 dark:text-slate-400 print:text-slate-600">问题</div>
+            <div className="mb-1.5 text-xs font-medium text-slate-400 dark:text-slate-400 print:text-slate-600">{DEMO_MODE ? "Question" : "问题"}</div>
             <MarkdownRenderer content={q.question} className="text-slate-800 dark:text-slate-200 print:text-slate-800" />
           </div>
           {(q.my_answers ?? []).length > 0 && (
             <div>
-              <div className="mb-1.5 text-xs font-medium text-slate-400 dark:text-slate-400 print:text-slate-600">我的作答</div>
+              <div className="mb-1.5 text-xs font-medium text-slate-400 dark:text-slate-400 print:text-slate-600">{DEMO_MODE ? "Your answer" : "我的作答"}</div>
               <div className="flex flex-col gap-2">
                 {(q.my_answers ?? []).map((a, j) => (
                   <div
@@ -196,16 +197,16 @@ function QuestionDetailModal({
           )}
           {q.feedback && (
             <div>
-              <div className="mb-1.5 text-xs font-medium text-slate-400 dark:text-slate-400 print:text-slate-600">AI 点评</div>
+              <div className="mb-1.5 text-xs font-medium text-slate-400 dark:text-slate-400 print:text-slate-600">{DEMO_MODE ? "Feedback" : "AI 点评"}</div>
               <div className="leading-7 text-slate-800 dark:text-slate-200 print:text-slate-800">
                 {(q.strengths ?? []).length > 0 && (
                   <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
-                    亮点 {(q.strengths ?? []).length}
+                    {DEMO_MODE ? "Strengths" : "亮点"} {(q.strengths ?? []).length}
                   </span>
                 )}
                 {(q.weaknesses ?? []).length > 0 && (
                   <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs text-red-600">
-                    待改进 {(q.weaknesses ?? []).length}
+                    {DEMO_MODE ? "Areas to improve" : "待改进"} {(q.weaknesses ?? []).length}
                   </span>
                 )}
                 {q.feedback}
@@ -232,7 +233,7 @@ function QuestionDetailModal({
               onClick={() => setShowRef(true)}
               className="inline-flex items-center gap-1 text-xs font-medium text-indigo-700 transition hover:underline dark:text-indigo-300"
             >
-              查看参考答案 →
+              {DEMO_MODE ? "View reference answer →" : "查看参考答案 →"}
             </button>
           )}
         </div>
@@ -242,7 +243,7 @@ function QuestionDetailModal({
         <div className="fixed inset-0 z-[60] flex items-center justify-center px-4">
           <button
             type="button"
-            aria-label="关闭参考答案"
+            aria-label={DEMO_MODE ? "Close reference answer" : "关闭参考答案"}
             className="absolute inset-0 bg-slate-900/35"
             onClick={() => setShowRef(false)}
           />
@@ -253,14 +254,14 @@ function QuestionDetailModal({
           >
             <div className="flex items-center justify-between gap-3 border-b border-sky-50 px-5 py-4">
               <div>
-                <h4 className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">参考答案</h4>
+                <h4 className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">{DEMO_MODE ? "Reference answer" : "参考答案"}</h4>
               </div>
               <button
                 type="button"
                 onClick={() => setShowRef(false)}
                 className="rounded-lg px-2 py-1 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[var(--offer-raised)]"
               >
-                关闭
+                {DEMO_MODE ? "Close" : "关闭"}
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm leading-7 text-slate-800 dark:text-slate-200 print:text-slate-800">
@@ -314,7 +315,7 @@ export default function ReportPage() {
   }, [load, router]);
 
   useEffect(() => {
-    if (!data) return;
+    if (DEMO_MODE || !data) return;
     try {
       if (localStorage.getItem(SECOND_SESSION_DISMISS_KEY)) return;
       if (localStorage.getItem(SECOND_SESSION_SUBMITTED_KEY)) return;
@@ -379,7 +380,7 @@ export default function ReportPage() {
   if (error) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6">
-        <ErrorBanner message={error} onRetry={load} />
+        {DEMO_MODE ? <button className={btnCls("secondary")} onClick={load}>Retry loading the report</button> : <ErrorBanner message={error} onRetry={load} />}
       </div>
     );
   }
@@ -391,7 +392,7 @@ export default function ReportPage() {
           <span className="typing-dot" />
           <span className="typing-dot" />
           <span className="typing-dot" />
-          正在生成报告
+          {DEMO_MODE ? "Loading report…" : "正在生成报告"}
         </div>
       </div>
     );
@@ -418,22 +419,22 @@ export default function ReportPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 sm:py-8">
-      <FeedbackModal
+      {!DEMO_MODE && <FeedbackModal
         mode="second_session"
         open={secondFeedbackOpen}
         onClose={dismissSecondFeedback}
         onSubmitted={onSecondFeedbackSubmitted}
-      />
+      />}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 print:text-slate-900">面试报告</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 print:text-slate-900">{DEMO_MODE ? "Interview Report" : "面试报告"}</h1>
           <div className="mt-1.5 flex items-center gap-2">
             <Badge tone="sky">
               {data.mode === "full" ? MODE_LABEL.full : MODE_LABEL[data.type] ?? data.type}
             </Badge>
           </div>
         </div>
-        <div className="flex items-center gap-2 print:hidden">
+        {!DEMO_MODE && <div className="flex items-center gap-2 print:hidden">
           <button
             onClick={() => exportFile("docx")}
             disabled={!!exporting}
@@ -448,12 +449,12 @@ export default function ReportPage() {
           >
             {exporting === "pdf" ? "导出中…" : "导出 PDF"}
           </button>
-        </div>
+        </div>}
       </div>
 
-      <div className="animate-fade-up grid gap-4 sm:grid-cols-2">
+      <div className="animate-fade-up grid gap-4 md:grid-cols-2">
         <Card className="p-5 dark:border-[var(--offer-line)] dark:bg-[var(--offer-panel)] print:bg-white">
-          <h2 className="mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">能力雷达图</h2>
+          <h2 className="mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">{DEMO_MODE ? "Skill breakdown" : "能力雷达图"}</h2>
           <div className="flex justify-center">
             <RadarChart data={dims.map(([label, value]) => ({ label, value }))} />
           </div>
@@ -464,10 +465,10 @@ export default function ReportPage() {
             <div className="absolute -bottom-8 -left-4 h-20 w-20 rounded-full bg-white/10" />
             <div className="flex items-center gap-1.5 text-sm text-sky-100">
               <IconSparkles className="h-4 w-4" />
-              综合评分
+              {DEMO_MODE ? "Overall score" : "综合评分"}
             </div>
             <div className="mt-1 text-6xl font-bold tracking-tight">{total.toFixed(1)}</div>
-            <div className="text-xs text-sky-200">满分 10 分 · 各维度平均分</div>
+            <div className="text-xs text-sky-200">{DEMO_MODE ? "Average across five skills · out of 10" : "满分 10 分 · 各维度平均分"}</div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {dims.map(([k, v]) => (
@@ -481,20 +482,20 @@ export default function ReportPage() {
       </div>
 
       <Card className="animate-fade-up p-5 dark:border-[var(--offer-line)] dark:bg-[var(--offer-panel)] print:bg-white" style={{ animationDelay: "0.08s" }}>
-        <h2 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">总体评价</h2>
+        <h2 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">{DEMO_MODE ? "Summary" : "总体评价"}</h2>
         <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 print:text-slate-700">{r.summary}</p>
       </Card>
 
       {perQ.length > 0 && (
         <Card className="animate-fade-up p-5 dark:border-[var(--offer-line)] dark:bg-[var(--offer-panel)] print:bg-white print:shadow-none" style={{ animationDelay: "0.12s" }}>
           <div className="flex items-center justify-between gap-2">
-            <h2 className="mb-1 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">逐题作答详情</h2>
+            <h2 className="mb-1 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">{DEMO_MODE ? "Question breakdown" : "逐题作答详情"}</h2>
             <Link href="/review-book" className="text-sm font-medium text-[var(--offer-accent)] hover:underline print:hidden">
-              错题本{book.cards ? `（${book.cards.length}）` : ""}
+              {DEMO_MODE ? "Review List" : "错题本"}{book.cards ? ` (${book.cards.length})` : ""}
             </Link>
           </div>
           {book.error && <p role="alert" className="mb-2 text-sm text-red-600 print:hidden">{book.error}</p>}
-          <p className="mb-3 text-xs text-slate-400 dark:text-slate-400 print:text-slate-600">点击题目查看完整作答与点评</p>
+          <p className="mb-3 text-xs text-slate-400 dark:text-slate-400 print:text-slate-600">{DEMO_MODE ? "Open a question to see your answer and feedback. Save it to practice later." : "点击题目查看完整作答与点评"}</p>
           <div className="flex flex-col gap-2.5">
             {perQ.map((q, i) => {
               const isSaved = saved.has(`${data.session_id}:${i}`);
@@ -508,16 +509,16 @@ export default function ReportPage() {
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-semibold text-sky-700 transition group-hover:bg-sky-600 group-hover:text-white">
                       {i + 1}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 dark:text-slate-100 print:text-slate-900">
+                    <span className="min-w-0 flex-1 break-words text-sm font-medium text-slate-900 dark:text-slate-100 print:text-slate-900">
                       {q.topic}
                       {q.is_followup ? (
                         <span className="ml-2 inline-flex rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
-                          追问
+                          {DEMO_MODE ? "Follow-up" : "追问"}
                         </span>
                       ) : null}
                       {q.original_company ? (
                         <span className="ml-2 inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm">
-                          ★ {q.original_company} 原题
+                          {q.original_company}{!DEMO_MODE && " 原题"}
                         </span>
                       ) : null}
                     </span>
@@ -537,16 +538,16 @@ export default function ReportPage() {
                   <button
                     type="button"
                     className={btnCls("secondary", "sm", "shrink-0")}
-                    aria-label={`收藏第 ${i + 1} 题`}
+                    aria-label={DEMO_MODE ? `Save question ${i + 1}` : `收藏第 ${i + 1} 题`}
                     aria-pressed={isSaved}
                     disabled={!canSave || isSaved}
                     onClick={() => {
                       if (book.change(makeCard(String(data.session_id), i, q), "add")) {
-                        toast.ok("已加入错题本，今天可以复习。");
+                        toast.ok(DEMO_MODE ? "Saved for review today." : "已加入错题本，今天可以复习。");
                       }
                     }}
                   >
-                    {isSaved ? "已收藏" : "收藏"}
+                    {isSaved ? (DEMO_MODE ? "Saved" : "已收藏") : (DEMO_MODE ? "Save" : "收藏")}
                   </button>
                 </div>
               );
@@ -560,9 +561,9 @@ export default function ReportPage() {
                 <div className="font-semibold">
                   {i + 1}. {q.topic}（{q.score}/10）
                 </div>
-                <div className="mt-1 text-zinc-600">问：{q.question}</div>
-                <div className="mt-1 text-zinc-600">答：{(q.my_answers ?? []).join(" / ")}</div>
-                <div className="mt-1 text-zinc-600">评：{q.feedback}</div>
+                <div className="mt-1 text-zinc-600">{DEMO_MODE ? "Question: " : "问："}{q.question}</div>
+                <div className="mt-1 text-zinc-600">{DEMO_MODE ? "Answer: " : "答："}{(q.my_answers ?? []).join(" / ")}</div>
+                <div className="mt-1 text-zinc-600">{DEMO_MODE ? "Feedback: " : "评："}{q.feedback}</div>
               </div>
             ))}
           </div>
@@ -571,7 +572,7 @@ export default function ReportPage() {
 
       <div className="animate-fade-up grid gap-4 sm:grid-cols-2" style={{ animationDelay: "0.16s" }}>
         <Card className="border-emerald-200/70 p-5 dark:border-emerald-900 dark:bg-[var(--offer-panel)] print:bg-white">
-          <h2 className="mb-2.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300 print:text-emerald-700">优点</h2>
+          <h2 className="mb-2.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300 print:text-emerald-700">{DEMO_MODE ? "Strengths" : "优点"}</h2>
           <ul className="flex list-disc flex-col gap-1.5 pl-4 text-sm leading-6 text-slate-700 dark:text-slate-300 print:text-slate-700">
             {(r.strengths ?? []).map((s, i) => (
               <li key={i}>{s}</li>
@@ -579,7 +580,7 @@ export default function ReportPage() {
           </ul>
         </Card>
         <Card className="border-red-200/70 p-5 dark:border-red-900 dark:bg-[var(--offer-panel)] print:bg-white">
-          <h2 className="mb-2.5 text-sm font-semibold text-red-700 dark:text-red-300 print:text-red-700">待提升</h2>
+          <h2 className="mb-2.5 text-sm font-semibold text-red-700 dark:text-red-300 print:text-red-700">{DEMO_MODE ? "Areas to improve" : "待提升"}</h2>
           <ul className="flex list-disc flex-col gap-1.5 pl-4 text-sm leading-6 text-slate-700 dark:text-slate-300 print:text-slate-700">
             {(r.weaknesses ?? []).map((w, i) => (
               <li key={i}>{w}</li>
@@ -589,7 +590,7 @@ export default function ReportPage() {
       </div>
 
       <Card className="animate-fade-up p-5 dark:border-[var(--offer-line)] dark:bg-[var(--offer-panel)] print:bg-white" style={{ animationDelay: "0.2s" }}>
-        <h2 className="mb-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">提升建议</h2>
+        <h2 className="mb-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">{DEMO_MODE ? "Next steps" : "提升建议"}</h2>
         <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-6 text-slate-700 dark:text-slate-300 print:text-slate-700">
           {(r.suggestions ?? []).map((s, i) => (
             <li key={i}>{s}</li>
@@ -597,7 +598,7 @@ export default function ReportPage() {
         </ol>
       </Card>
 
-      <div className="flex justify-center gap-3 pb-4 print:hidden">
+      {!DEMO_MODE && <div className="flex justify-center gap-3 pb-4 print:hidden">
         <Link
           href="/interview/new"
           className="rounded-xl bg-gradient-to-r from-[#374fba] to-[#283775] px-6 py-2.5 text-sm font-medium text-white shadow-md shadow-sky-600/25 transition hover:from-sky-500 hover:to-blue-500"
@@ -610,7 +611,7 @@ export default function ReportPage() {
         >
           返回首页
         </Link>
-      </div>
+      </div>}
 
       {activeQ && activeIdx !== null && (
         <QuestionDetailModal q={activeQ} index={activeIdx} onClose={() => setActiveIdx(null)} />

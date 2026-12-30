@@ -47,7 +47,7 @@ export default function RadarChart({
     <div className="relative mx-auto w-full max-w-[340px]">
       <svg
         viewBox={`0 0 ${size} ${size}`}
-        className="w-full"
+        className="w-full overflow-visible"
         onMouseLeave={() => setActive(null)}
       >
         {RINGS.map((ring) => (

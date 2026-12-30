@@ -6,13 +6,11 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import OnboardingModal from "@/components/OnboardingModal";
-import DemoNoticeModal from "@/components/DemoNoticeModal";
-import CoderAgentFloat from "@/components/CoderAgentFloat";
 import { FeedbackProvider, useFeedback } from "@/components/FeedbackProvider";
 import { ToastProvider } from "@/components/Toast";
 import { IconChart, IconChat, IconHistory, IconMic, IconNotebook, IconReport, IconSliders, IconTarget, IconUpload, IconWaveform, Logo } from "@/components/ui";
 import { ApiError, api, clearToken, getToken } from "@/lib/api";
-import { DEMO_MODE, withBase } from "@/lib/demo";
+import { DEMO_MODE } from "@/lib/demo";
 import { loadRememberedLogin } from "@/lib/auth-storage";
 import s from "./Workspace.module.css";
 
@@ -81,93 +79,31 @@ function SidebarFeedbackButton() {
   );
 }
 
-const DEMO_QUICK_LINKS = [
-  { href: "/dashboard", label: "工作台" },
-  { href: "/interview/1", label: "项目深挖" },
-  { href: "/interview/3", label: "手撕算法" },
-  { href: "/minutes", label: "实战复盘" },
-  { href: "/report/2", label: "能力报告" },
-];
-
-function DemoBanner({ onOpenNotice }: { onOpenNotice: () => void }) {
-  const pathname = usePathname();
-
+function SampleShell({ children }: { children: ReactNode }) {
+  const report = usePathname().startsWith("/report/");
   return (
-    <div className="shrink-0 border-b border-amber-300/90 bg-amber-50/95 px-4 py-2 text-xs text-amber-950">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={onOpenNotice}
-            title="查看预览模式说明"
-            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-amber-400/90 bg-amber-300/80 px-1.5 py-0.5 text-[11px] font-bold text-zinc-900 transition hover:bg-amber-300"
-          >
-            <span aria-hidden="true">⚠</span>
-            预览模式
-          </button>
-          <span className="font-medium text-amber-950">
-            预览模式：后端未开启，部分功能不可用 ·
-          </span>
-          <a
-            href="https://github.com/nickhuuu/OfferBuddy"
-            target="_blank"
-            rel="noreferrer"
-            className="font-bold text-blue-700 underline underline-offset-2 hover:text-blue-800"
-          >
-            查看完整版
-          </a>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-0.5 text-[11.5px] font-semibold text-amber-900">
-            点击按钮快速体验：
-          </span>
-          {DEMO_QUICK_LINKS.map((item) => {
-            const active = pathname === item.href || pathname === `${item.href}/`;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`inline-flex items-center rounded-md border px-2.5 py-1 text-[11.5px] font-semibold shadow-xs transition ${
-                  active
-                    ? "border-blue-700 bg-blue-600 text-white"
-                    : "border-blue-300 bg-white text-blue-700 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
-                }`}
-              >
-                {item.label}
+    <ToastProvider>
+      <div lang="en" className="app-canvas flex min-h-screen flex-col">
+        <header className="border-b border-[var(--offer-line)] bg-white print:hidden">
+          <nav aria-label="Sample interview" className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-4 sm:px-6">
+            <Logo size="sm" />
+            <div className="flex gap-4 text-sm font-medium sm:ml-auto">
+              <Link href="/report/2" aria-current={report ? "page" : undefined} className="text-slate-600 hover:text-blue-700 aria-[current=page]:text-blue-700">
+                Interview Report
               </Link>
-            );
-          })}
-          <a
-            href={withBase("/guide/#gift-map")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-md border border-green-400 bg-green-200 px-2.5 py-1 text-[11.5px] font-bold text-blue-700 shadow-xs transition hover:bg-green-300"
-          >
-            <span aria-hidden="true">🎁</span>
-            领求职资料
-          </a>
-          <a
-            href={withBase("/guide/")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-md border border-fuchsia-300/80 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-2.5 py-1 text-[11.5px] font-bold text-white shadow-xs transition hover:brightness-110"
-          >
-            <span aria-hidden="true" className="text-amber-200">★</span>
-            如何写到简历
-          </a>
-        </div>
+              <Link href="/review-book" aria-current={!report ? "page" : undefined} className="text-slate-600 hover:text-blue-700 aria-[current=page]:text-blue-700">
+                Review List
+              </Link>
+            </div>
+          </nav>
+        </header>
+        <main id="main-content">{children}</main>
       </div>
-    </div>
+    </ToastProvider>
   );
 }
 
-function AppShellInner({
-  children,
-  onOpenNotice,
-}: {
-  children: ReactNode;
-  onOpenNotice: () => void;
-}) {
+function AppShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { openContact } = useFeedback();
@@ -298,7 +234,6 @@ function AppShellInner({
         </nav>
 
         <main id="main-content" className={s.main}>
-          {DEMO_MODE ? <DemoBanner onOpenNotice={onOpenNotice} /> : null}
           {children}
         </main>
         {!DEMO_MODE ? <OnboardingModal /> : null}
@@ -308,12 +243,14 @@ function AppShellInner({
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [demoNoticeForce, setDemoNoticeForce] = useState(false);
 
   useEffect(() => {
     // Remove credentials saved by older versions even for already signed-in users.
     loadRememberedLogin();
   }, []);
+  if (DEMO_MODE && (pathname.startsWith("/report/") || pathname.startsWith("/review-book"))) {
+    return <SampleShell>{children}</SampleShell>;
+  }
   const bare =
     pathname === "/" ||
     pathname === "/login" ||
@@ -334,18 +271,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
               : "flex h-full min-h-0 flex-1 flex-col"
           }
         >
-          {DEMO_MODE ? <DemoBanner onOpenNotice={() => setDemoNoticeForce(true)} /> : null}
           {children}
         </div>
-        {DEMO_MODE ? (
-          <>
-            <DemoNoticeModal
-              forceOpen={demoNoticeForce}
-              onForceClose={() => setDemoNoticeForce(false)}
-            />
-            <CoderAgentFloat />
-          </>
-        ) : null}
       </ToastProvider>
     );
   }
@@ -353,16 +280,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <ToastProvider>
       <FeedbackProvider>
-        <AppShellInner onOpenNotice={() => setDemoNoticeForce(true)}>{children}</AppShellInner>
-        {DEMO_MODE ? (
-          <>
-            <DemoNoticeModal
-              forceOpen={demoNoticeForce}
-              onForceClose={() => setDemoNoticeForce(false)}
-            />
-            <CoderAgentFloat />
-          </>
-        ) : null}
+        <AppShellInner>{children}</AppShellInner>
       </FeedbackProvider>
     </ToastProvider>
   );

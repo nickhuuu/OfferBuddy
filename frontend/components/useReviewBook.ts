@@ -45,7 +45,7 @@ export function useReviewBook() {
       setError("");
     } catch {
       setBook(null);
-      setError("无法读取错题本，请检查登录状态和浏览器存储权限。");
+      setError(DEMO_MODE ? "Unable to load saved questions. Check your browser storage settings." : "无法读取错题本，请检查登录状态和浏览器存储权限。");
     }
   }
 
@@ -76,7 +76,7 @@ export function useReviewBook() {
       const previous = book.cards.find(item => item.id === card.id);
       if ((action === "add") === !!previous || current !== (previous ? JSON.stringify(previous) : null)) {
         refresh();
-        toast.info("错题已在其他页面更新，请重新查看。");
+        toast.info(DEMO_MODE ? "This question changed in another tab. Check the latest version." : "错题已在其他页面更新，请重新查看。");
         return false;
       }
       if (action === "remove") localStorage.removeItem(key);
@@ -84,7 +84,7 @@ export function useReviewBook() {
       refresh();
       return true;
     } catch {
-      toast.err("保存失败，请检查浏览器存储空间和权限。");
+      toast.err(DEMO_MODE ? "Could not save. Check your browser storage settings." : "保存失败，请检查浏览器存储空间和权限。");
       return false;
     }
   }
