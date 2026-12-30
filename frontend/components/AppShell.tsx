@@ -10,7 +10,7 @@ import DemoNoticeModal from "@/components/DemoNoticeModal";
 import CoderAgentFloat from "@/components/CoderAgentFloat";
 import { FeedbackProvider, useFeedback } from "@/components/FeedbackProvider";
 import { ToastProvider } from "@/components/Toast";
-import { IconChart, IconChat, IconHistory, IconMic, IconReport, IconSliders, IconTarget, IconUpload, IconWaveform, Logo } from "@/components/ui";
+import { IconChart, IconChat, IconHistory, IconMic, IconNotebook, IconReport, IconSliders, IconTarget, IconUpload, IconWaveform, Logo } from "@/components/ui";
 import { ApiError, api, clearToken, getToken } from "@/lib/api";
 import { DEMO_MODE, withBase } from "@/lib/demo";
 import { loadRememberedLogin } from "@/lib/auth-storage";
@@ -24,6 +24,7 @@ const NAV: NavItem[] = [
   { href: "/minutes", label: "实战复盘", icon: <IconWaveform className="h-4.5 w-4.5" />, badge: "闪记" },
   { href: "/resume/upload", label: "简历管理", icon: <IconUpload className="h-4.5 w-4.5" /> },
   { href: "/history", label: "面试记录", icon: <IconHistory className="h-4.5 w-4.5" /> },
+  { href: "/review-book", label: "错题本", icon: <IconNotebook className="h-4.5 w-4.5" /> },
   { href: "/growth", label: "成长档案", icon: <IconChart className="h-4.5 w-4.5" /> },
   { href: "/feishu", label: "飞书面试", icon: <IconChat className="h-4.5 w-4.5" /> },
   { href: "/settings", label: "模型设置", icon: <IconSliders className="h-4.5 w-4.5" /> },
@@ -215,6 +216,7 @@ function AppShellInner({
             <Logo size="sm" />
           </Link>
           <div className="flex items-center gap-3">
+            <Link href="/review-book" className={s.accountAction}>错题本</Link>
             <button
               type="button"
               onClick={openContact}

@@ -7,7 +7,10 @@ import { useCallback, useEffect, useState } from "react";
 import RadarChart from "@/components/RadarChart";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import FeedbackModal from "@/components/FeedbackModal";
-import { Badge, Card, ErrorBanner, IconSparkles } from "@/components/ui";
+import { Badge, Card, ErrorBanner, IconSparkles, btnCls } from "@/components/ui";
+import { reviewStoragePrefix, useReviewBook } from "@/components/useReviewBook";
+import { useToast } from "@/components/Toast";
+import { makeCard } from "@/lib/spaced-review";
 import { API_BASE, ApiError, api, getToken } from "@/lib/api";
 import {
   SECOND_SESSION_DISMISS_KEY,
@@ -273,8 +276,10 @@ function QuestionDetailModal({
 export default function ReportPage() {
   const params = useParams();
   const sessionId = params.sessionId as string;
+  const book = useReviewBook();
+  const toast = useToast();
   const router = useRouter();
-  const [data, setData] = useState<ReportRes | null>(null);
+  const [data, setData] = useState<(ReportRes & { owner: string | null }) | null>(null);
   const [error, setError] = useState("");
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const [exporting, setExporting] = useState<"docx" | "pdf" | null>(null);
@@ -282,10 +287,12 @@ export default function ReportPage() {
 
   const load = useCallback(() => {
     setError("");
+    const owner = reviewStoragePrefix();
     api<ReportRes>(`/api/interview/session/${sessionId}/report`)
       .then((res) =>
         setData({
           ...res,
+          owner,
           report: normalizeReport(res?.report),
         }),
       )
@@ -405,6 +412,8 @@ export default function ReportPage() {
     ? dims.reduce((s, [, v]) => s + Number(v), 0) / dims.length
     : 0;
   const perQ = r.per_question ?? [];
+  const canSave = book.prefix && data.owner === book.prefix;
+  const saved = new Set(book.cards?.map(card => card.id));
   const activeQ = activeIdx !== null ? perQ[activeIdx] : null;
 
   return (
@@ -478,46 +487,70 @@ export default function ReportPage() {
 
       {perQ.length > 0 && (
         <Card className="animate-fade-up p-5 dark:border-[var(--offer-line)] dark:bg-[var(--offer-panel)] print:bg-white print:shadow-none" style={{ animationDelay: "0.12s" }}>
-          <h2 className="mb-1 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">逐题作答详情</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="mb-1 text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">逐题作答详情</h2>
+            <Link href="/review-book" className="text-sm font-medium text-[var(--offer-accent)] hover:underline print:hidden">
+              错题本{book.cards ? `（${book.cards.length}）` : ""}
+            </Link>
+          </div>
+          {book.error && <p role="alert" className="mb-2 text-sm text-red-600 print:hidden">{book.error}</p>}
           <p className="mb-3 text-xs text-slate-400 dark:text-slate-400 print:text-slate-600">点击题目查看完整作答与点评</p>
           <div className="flex flex-col gap-2.5">
-            {perQ.map((q, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className="group flex w-full items-center gap-3 rounded-xl border border-sky-100/80 bg-white px-4 py-3 dark:border-[var(--offer-line)] dark:bg-[var(--offer-canvas)] text-left transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/60 hover:shadow-md dark:hover:bg-[var(--offer-raised)] hover:shadow-sky-900/5"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-semibold text-sky-700 transition group-hover:bg-sky-600 group-hover:text-white">
-                  {i + 1}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 dark:text-slate-100 print:text-slate-900">
-                  {q.topic}
-                  {q.is_followup ? (
-                    <span className="ml-2 inline-flex rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
-                      追问
+            {perQ.map((q, i) => {
+              const isSaved = saved.has(`${data.session_id}:${i}`);
+              return (
+                <div key={i} className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIdx(i)}
+                    className="group flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-sky-100/80 bg-white px-3 py-3 dark:border-[var(--offer-line)] dark:bg-[var(--offer-canvas)] text-left transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/60 hover:shadow-md dark:hover:bg-[var(--offer-raised)] hover:shadow-sky-900/5"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-semibold text-sky-700 transition group-hover:bg-sky-600 group-hover:text-white">
+                      {i + 1}
                     </span>
-                  ) : null}
-                  {q.original_company ? (
-                    <span className="ml-2 inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm">
-                      ★ {q.original_company} 原题
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 dark:text-slate-100 print:text-slate-900">
+                      {q.topic}
+                      {q.is_followup ? (
+                        <span className="ml-2 inline-flex rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
+                          追问
+                        </span>
+                      ) : null}
+                      {q.original_company ? (
+                        <span className="ml-2 inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm">
+                          ★ {q.original_company} 原题
+                        </span>
+                      ) : null}
                     </span>
-                  ) : null}
-                </span>
-                <span className={`shrink-0 text-sm font-semibold ${scoreColor(q.score)}`}>
-                  {q.score}/10
-                </span>
-                <svg
-                  viewBox="0 0 16 16"
-                  className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-sky-500"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                >
-                  <path d="M6 3h7v7M13 3 3 13" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            ))}
+                    <span className={`shrink-0 text-sm font-semibold ${scoreColor(q.score)}`}>
+                      {q.score}/10
+                    </span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-sky-500"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      <path d="M6 3h7v7M13 3 3 13" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className={btnCls("secondary", "sm", "shrink-0")}
+                    aria-label={`收藏第 ${i + 1} 题`}
+                    aria-pressed={isSaved}
+                    disabled={!canSave || isSaved}
+                    onClick={() => {
+                      if (book.change(makeCard(String(data.session_id), i, q), "add")) {
+                        toast.ok("已加入错题本，今天可以复习。");
+                      }
+                    }}
+                  >
+                    {isSaved ? "已收藏" : "收藏"}
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           {/* 打印时展开全部详情 */}
