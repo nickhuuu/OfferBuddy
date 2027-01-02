@@ -21,6 +21,7 @@
   <a href="#产品业务与核心功能">产品功能</a> ·
   <a href="#最新产品界面全景">产品预览</a> ·
   <a href="#快速开始">快速开始</a> ·
+  <a href="#agent-skill免部署体验">Agent Skill</a> ·
   <a href="#核心技术亮点">技术含金量</a> ·
   <a href="#multi-agent面试如何运转">Multi-Agent</a> ·
   <a href="#graphrag三张图各司其职">GraphRAG</a> ·
@@ -34,9 +35,12 @@
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/Next.js-16-111827?logo=nextdotjs&logoColor=white" alt="Next.js 16">
   <img src="https://img.shields.io/badge/Multi--Agent%20%2B%20GraphRAG%20%2B%20MCP-4F46E5" alt="Multi-Agent + GraphRAG + MCP">
+  <a href="#agent-skill免部署体验"><img src="https://img.shields.io/badge/Agent%20Skill-npx%20skills%20add-0F766E" alt="Agent Skill"></a>
 </p>
 
 > **🌐 在线功能预览**包含工作台、开练、模拟面试与复盘等页面交互。按「快速开始」部署后即可接入模型并运行完整流程。 [打开前端 Demo](https://nickhuuu.github.io/OfferBuddy/)
+>
+> **Agent Skill 免部署体验**：在 Claude Code / Cursor / Codex / Antigravity 中执行 `npx skills add nickhuuu/OfferBuddy`，直接开启简历深挖模拟面试、算法评审与真面试逐字稿复盘。 [查看安装与用法](#agent-skill免部署体验)
 
 <br />
 
@@ -122,6 +126,30 @@ cd OfferBuddy
 ```bash
 OFFERBUDDY_LOCAL_PORT=8081 ./deploy/start-local.sh
 ```
+
+---
+
+## Agent Skill：免部署体验
+
+暂不部署 Docker 也可以先体验 OfferBuddy 的面试方法论。仓库内置符合 [Agent Skills](https://agentskills.io) 开放标准的 [`offerbuddy-interview-coach`](skills/offerbuddy-interview-coach/SKILL.md)，支持 **Claude Code、Cursor、Codex、Antigravity、GitHub Copilot** 等主流 AI 编程助手一键安装：
+
+```bash
+npx skills add nickhuuu/OfferBuddy
+
+# 或使用 GitHub CLI（v2.90+）
+gh skill install nickhuuu/OfferBuddy offerbuddy-interview-coach
+```
+
+安装后可直接用自然语言（中英文均可）触发 3 种实战模式：
+
+| 模式 | 适用场景 | 示例指令 |
+| --- | --- | --- |
+| **模拟面试（Mock Interview）** | 结合简历项目、目标岗位与 JD，一轮一问动态深挖（单题最多 2 轮追问） | `用 offerbuddy-interview-coach 按这份简历和后端开发 JD 给我来一场 6 题模拟面` |
+| **算法与代码评审（Coding Review）** | 先判正确性与边界漏洞，再给时间/空间复杂度与最优重构思路 | `用 offerbuddy-interview-coach 评审这段解法并指出边界问题与优化方案` |
+| **真面试逐字稿复盘（Transcript Debrief）** | 粘贴真实面试记录或逐字稿，逐题诊断失分点并改写为可直接开口的高分回答 | `用 offerbuddy-interview-coach 复盘我昨天的面试逐字稿并给出评分报告` |
+
+- **严格循证终评**：所有分数与亮点仅依据当场实际作答，不把简历自述当作已证明能力；结束后输出五维评分、逐轮可开口参考话术与优先级行动清单。
+- **完整 Web 平台升级**：如需 **23,013 道 GraphRAG 真题库、四语言 Monaco 在线手撕与随机对拍判题、语音面试及钉钉闪记 MCP 复盘**，按上方「快速开始」一键本地部署或先看 [在线 Demo](https://nickhuuu.github.io/OfferBuddy/)。
 
 ---
 
@@ -240,6 +268,7 @@ OfferBuddy/
 │   ├── data/           基础角色/企业配置与本地运行数据目录
 │   └── sandbox/        生产环境隔离判题 Docker 镜像
 ├── frontend/           Next.js 用户端、工作台、实战复盘、在线编程编辑器与运营平台
+├── skills/             Agent Skill（offerbuddy-interview-coach/SKILL.md），支持 npx skills add 安装
 ├── deploy/             本地一键启动、生产 Compose、Nginx 与维护脚本
 ├── assets/readme/      架构图、流程图与产品截图
 └── .github/workflows/  CI 全链路校验与 GitHub Pages 前端演示自动部署
